@@ -1,0 +1,10 @@
+import ConsultingContent from '../../../components/services/ConsultingContent';
+
+export const metadata = {
+  title: 'Custom CRM Development & Salesforce Architecture | Emperor Smart Solutions',
+  description: 'Bespoke CRM software systems, Salesforce integrations, Apex automation, and customer pipeline management.',
+};
+
+export default function CRMDevelopmentPage() {
+  return <ConsultingContent />;
+}
