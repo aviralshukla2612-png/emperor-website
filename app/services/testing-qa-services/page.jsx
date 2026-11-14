@@ -1,10 +1,11 @@
-import CustomSoftwareContent from '../../../components/services/CustomSoftwareContent';
+import ServicePageTemplate from '../../../components/services/ServicePageTemplate';
+import { testingQaConfig } from '../../../data/servicePagesData';
 
 export const metadata = {
-  title: 'Testing & QA Services | Emperor Smart Solutions',
-  description: 'Automated QA testing, end-to-end Cypress/Playwright suites, load testing, and security auditing.',
+  title: 'QA Automation & Software Testing Services | Emperor Smart Solutions',
+  description: 'Automated end-to-end regression testing, API performance benchmarking, mobile device testing, and zero-defect QA verification.',
 };
 
 export default function TestingQAPage() {
-  return <CustomSoftwareContent />;
+  return <ServicePageTemplate config={testingQaConfig} />;
 }

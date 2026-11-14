@@ -3,9 +3,10 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "cross-env NEXT_TEST_WASM_DIR=./node_modules/@next/swc-wasm-nodejs next dev -p 3001",
+    "dev": "cross-env NEXT_TEST_WASM_DIR=./node_modules/@next/swc-wasm-nodejs next dev",
     "build": "cross-env NEXT_TEST_WASM_DIR=./node_modules/@next/swc-wasm-nodejs next build",
-    "start": "cross-env NEXT_TEST_WASM_DIR=./node_modules/@next/swc-wasm-nodejs next start -p 3001"
+    "export": "cross-env NEXT_EXPORT=true NEXT_TEST_WASM_DIR=./node_modules/@next/swc-wasm-nodejs next build && robocopy out dist /MIR || exit 0",
+    "start": "cross-env NEXT_TEST_WASM_DIR=./node_modules/@next/swc-wasm-nodejs next start"
   },
   "dependencies": {
     "@next/swc-wasm-nodejs": "15.5.26",

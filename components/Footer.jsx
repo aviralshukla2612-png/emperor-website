@@ -1,70 +1,264 @@
 'use client';
 
+import React, { useState } from 'react';
 import Link from 'next/link';
-import Image from 'next/image';
+import { 
+  MapPin, 
+  Mail, 
+  Phone 
+} from 'lucide-react';
+
+const SOCIAL_LINKS = [
+  {
+    name: 'Facebook',
+    href: 'https://facebook.com',
+    icon: () => (
+      <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+        <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+      </svg>
+    )
+  },
+  {
+    name: 'X (Twitter)',
+    href: 'https://x.com',
+    icon: () => (
+      <svg className="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24">
+        <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+      </svg>
+    )
+  },
+  {
+    name: 'LinkedIn',
+    href: 'https://linkedin.com',
+    icon: () => (
+      <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+        <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+      </svg>
+    )
+  },
+  {
+    name: 'YouTube',
+    href: 'https://youtube.com',
+    icon: () => (
+      <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+        <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+      </svg>
+    )
+  },
+  {
+    name: 'Instagram',
+    href: 'https://instagram.com',
+    icon: () => (
+      <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+        <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+      </svg>
+    )
+  }
+];
+
+const SERVICES_LINKS = [
+  { name: 'RAG As A Service', href: '/ai/rag-as-a-service/' },
+  { name: 'Applied AI', href: '/ai/applied-ai/' },
+  { name: 'Generative AI', href: '/ai/generative-ai/' },
+  { name: 'Agentic AI', href: '/ai/agentic-ai/' },
+  { name: 'Vibe Coding', href: '/ai/vibe-coding/' },
+  { name: 'Enterprise Cloud Architecture', href: '/services/cloud-engineering/' },
+];
+
+const HIRE_DEVELOPERS_LINKS = [
+  { name: 'Hire Vibe Coding Developers', href: '/hire/vibe-coding/' },
+  { name: 'Hire Lovable Developers', href: '/hire/lovable/' },
+  { name: 'Hire Cursor AI Developers', href: '/hire/cursor-ai/' },
+  { name: 'Hire Claude Code Developers', href: '/hire/claude-code/' },
+  { name: 'Hire Gemini AI Developers', href: '/hire/gemini-ai/' },
+  { name: 'Hire Full Stack Engineers', href: '/hire/full-stack/' },
+];
+
+const ABOUT_LINKS = [
+  { name: 'About Us', href: '/about/' },
+  { name: 'Careers', href: '/about/careers/' },
+  { name: 'Blog & Insights', href: '/blog/' },
+  { name: 'Life at Emperor', href: '/about/life-at-emperor/' },
+  { name: 'Contact Us', href: '/contact/' },
+];
 
 export default function Footer() {
   return (
-    <footer className="bg-slate-950 text-white border-t border-slate-900 pt-16 pb-12">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-10 mb-12">
+    <footer className="relative bg-[#090A0D] text-slate-300 border-t border-[rgba(200,205,212,0.1)] pt-16 sm:pt-20 pb-12 overflow-hidden">
+      {/* Subtle Ambient Metallic Lighting */}
+      <div className="absolute inset-0 pointer-events-none select-none -z-0" aria-hidden="true">
+        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[1000px] h-[350px] bg-gradient-to-b from-[rgba(200,205,212,0.07)] via-[rgba(240,235,225,0.03)] to-transparent blur-3xl rounded-full" />
+      </div>
+
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+        
+        {/* ===================================================
+            TOP 4-COLUMN LINK GRID
+           =================================================== */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8 pb-14 border-b border-[rgba(200,205,212,0.1)]">
           
-          <div className="md:col-span-2 space-y-4">
-            <Link href="/" className="flex items-center gap-3">
-              <div className="w-10 h-10 relative overflow-hidden rounded-xl bg-slate-900 border border-slate-800 p-1">
-                <Image
-                  src="/logo/logo.png"
-                  alt="Emperor Smart Solution"
-                  fill
-                  className="object-contain"
+          {/* Column 1: Brand Logo & Office Information */}
+          <div className="lg:col-span-4 flex flex-col">
+            {/* Company Brand Logo */}
+            <Link href="/" className="inline-flex items-center gap-3 group mb-5">
+              <div className="relative w-7 h-7 shrink-0 rounded-lg bg-gradient-to-br from-[#111318] via-[#161a22] to-[#090A0D] p-1 border border-[rgba(200,205,212,0.18)] shadow-xs flex items-center justify-center">
+                <img
+                  src="/logo/e-logoicon.webp"
+                  alt="Emperor Smart Solutions"
+                  className="w-full h-full object-contain"
                 />
               </div>
-              <span className="text-lg font-black tracking-tight text-white">
-                EMPEROR SMART SOLUTION
-              </span>
+              <div className="flex flex-col">
+                <span className="text-[17px] font-extrabold tracking-tight text-white leading-tight">
+                  EMPEROR
+                </span>
+                <span className="text-[10px] font-bold tracking-[0.24em] text-[#C8CDD4] uppercase font-mono">
+                  SMART SOLUTIONS
+                </span>
+              </div>
             </Link>
-            <p className="text-slate-400 text-sm max-w-md leading-relaxed font-normal">
-              Empowering global enterprises with custom software engineering, AI RAG systems, ultra-low latency algo trading platforms, and cloud infrastructure.
-            </p>
+
+            {/* Admissions & Office Contact Info */}
+            <div className="mt-5 pt-4 border-t border-[rgba(200,205,212,0.1)] text-xs text-[#89919D] space-y-2.5 font-medium">
+              <p className="font-mono font-bold text-[#C8CDD4] text-[11px] uppercase tracking-wider mb-1">Admissions &amp; Office</p>
+              
+              <div className="flex items-start gap-2.5 text-xs text-slate-300">
+                <MapPin className="w-4 h-4 text-[#C8CDD4] shrink-0 mt-0.5" />
+                <span>202, Shitiratna Complex, Panchvati, Navrangpura, Ahmedabad - 380009, Gujarat, India</span>
+              </div>
+
+              <div className="flex items-center gap-2.5 text-xs text-slate-300">
+                <Mail className="w-4 h-4 text-[#C8CDD4] shrink-0" />
+                <a href="mailto:emperorsmartsolutions@gmail.com" className="font-semibold text-slate-200 hover:text-white transition-colors break-all">
+                  emperorsmartsolutions@gmail.com
+                </a>
+              </div>
+
+              <div className="flex items-center gap-3 text-xs text-slate-300">
+                <div className="flex items-center gap-2">
+                  <Phone className="w-4 h-4 text-[#C8CDD4] shrink-0" />
+                  <a href="tel:+916359120081" className="font-bold text-slate-200 hover:text-white transition-colors">
+                    +91 63591 20081
+                  </a>
+                </div>
+                
+                <span className="text-white/20">|</span>
+
+                <a 
+                  href="https://wa.me/916359120081" 
+                  target="_blank" 
+                  rel="noopener noreferrer" 
+                  className="inline-flex items-center gap-1 font-bold text-slate-200 hover:text-emerald-400 transition-colors"
+                  title="WhatsApp"
+                >
+                  <svg className="w-4 h-4 fill-emerald-500 shrink-0" viewBox="0 0 24 24">
+                    <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/>
+                  </svg>
+                </a>
+              </div>
+
+              {/* Social Media Links */}
+              <div className="flex items-center gap-2 pt-2">
+                {SOCIAL_LINKS.map((item) => {
+                  const Icon = item.icon;
+                  return (
+                    <a
+                      key={item.name}
+                      href={item.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      title={item.name}
+                      aria-label={item.name}
+                      className="w-8 h-8 rounded-full border border-[rgba(200,205,212,0.15)] bg-white/5 hover:bg-[#C8CDD4] hover:text-[#090A0D] text-[#C8CDD4] flex items-center justify-center transition-all duration-200 shadow-xs hover:scale-110"
+                    >
+                      <Icon />
+                    </a>
+                  );
+                })}
+              </div>
+            </div>
           </div>
 
-          <div>
-            <h4 className="text-xs font-bold uppercase tracking-wider text-slate-400 mb-4">
-              Quick Links
-            </h4>
-            <ul className="space-y-2.5 text-sm text-slate-300 font-medium">
-              <li><Link href="/" className="hover:text-white transition-colors">Home</Link></li>
-              <li><Link href="/about" className="hover:text-white transition-colors">About Us</Link></li>
-              <li><Link href="/services" className="hover:text-white transition-colors">Services</Link></li>
-              <li><Link href="/contact" className="hover:text-white transition-colors">Contact</Link></li>
-              <li><Link href="/blog" className="hover:text-white transition-colors">Blog & Insights</Link></li>
+          {/* Column 2: Services (lg:col-span-3) */}
+          <div className="lg:col-span-3">
+            <h3 className="font-mono text-xs font-bold text-white uppercase tracking-widest mb-4 pb-1 border-b border-[rgba(200,205,212,0.1)]">
+              Services
+            </h3>
+            <ul className="space-y-2.5 text-xs sm:text-[13px]">
+              {SERVICES_LINKS.map((link) => (
+                <li key={link.name}>
+                  <Link 
+                    href={link.href}
+                    className="text-[#89919D] hover:text-white font-medium transition-colors hover:translate-x-1 inline-block transform duration-200"
+                  >
+                    {link.name}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
 
-          <div>
-            <h4 className="text-xs font-bold uppercase tracking-wider text-slate-400 mb-4">
-              Contact Us
-            </h4>
-            <p className="text-sm text-slate-300 leading-relaxed mb-3">
-              Ahmedabad, Gujarat, India
-            </p>
-            <a
-              href="mailto:contact@emperorsmartsolutions.com"
-              className="text-sm text-slate-300 hover:text-white transition-colors font-medium break-all"
-            >
-              contact@emperorsmartsolutions.com
-            </a>
+          {/* Column 3: Hire Developers (lg:col-span-3) */}
+          <div className="lg:col-span-3">
+            <h3 className="font-mono text-xs font-bold text-white uppercase tracking-widest mb-4 pb-1 border-b border-[rgba(200,205,212,0.1)]">
+              Hire Developers
+            </h3>
+            <ul className="space-y-2.5 text-xs sm:text-[13px]">
+              {HIRE_DEVELOPERS_LINKS.map((link) => (
+                <li key={link.name}>
+                  <Link 
+                    href={link.href}
+                    className="text-[#89919D] hover:text-white font-medium transition-colors hover:translate-x-1 inline-block transform duration-200"
+                  >
+                    {link.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Column 4: About Emperor (lg:col-span-2) */}
+          <div className="lg:col-span-2">
+            <h3 className="font-mono text-xs font-bold text-white uppercase tracking-widest mb-4 pb-1 border-b border-[rgba(200,205,212,0.1)]">
+              About Emperor
+            </h3>
+            <ul className="space-y-2.5 text-xs sm:text-[13px]">
+              {ABOUT_LINKS.map((link) => (
+                <li key={link.name}>
+                  <Link 
+                    href={link.href}
+                    className="text-[#89919D] hover:text-white font-medium transition-colors hover:translate-x-1 inline-block transform duration-200"
+                  >
+                    {link.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </div>
 
         </div>
 
-        <div className="border-t border-slate-900 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
-          <p>© {new Date().getFullYear()} Emperor Smart Solution. All rights reserved.</p>
-          <div className="flex gap-6">
-            <Link href="/privacy" className="hover:text-slate-300 transition-colors">Privacy Policy</Link>
-            <Link href="/terms" className="hover:text-slate-300 transition-colors">Terms of Service</Link>
+        {/* ===================================================
+            BOTTOM BAR: COPYRIGHT & POLICIES
+           =================================================== */}
+        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#89919D] font-medium">
+          <p>© {new Date().getFullYear()} Emperor Smart Solutions Pvt Ltd. All rights reserved. ISO 27001 &amp; ISO 9001 Certified.</p>
+          <div className="flex items-center gap-6">
+            <Link href="/privacy-policy/" className="hover:text-white transition-colors">
+              Privacy Policy
+            </Link>
+            <Link href="/terms/" className="hover:text-white transition-colors">
+              Terms &amp; Conditions
+            </Link>
+            <Link href="/security/" className="hover:text-white transition-colors">
+              Security
+            </Link>
+            <Link href="/sitemap/" className="hover:text-white transition-colors">
+              Sitemap
+            </Link>
           </div>
         </div>
+
       </div>
     </footer>
   );

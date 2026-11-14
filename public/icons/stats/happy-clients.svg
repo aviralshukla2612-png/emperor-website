@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" fill="none">
+  <defs>
+    <linearGradient id="clientBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stopColor="#10b981" />
+      <stop offset="50%" stopColor="#059669" />
+      <stop offset="100%" stopColor="#047857" />
+    </linearGradient>
+    <linearGradient id="clientGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stopColor="#fef08a" />
+      <stop offset="50%" stopColor="#eab308" />
+      <stop offset="100%" stopColor="#ca8a04" />
+    </linearGradient>
+    <filter id="clientGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#059669" flood-opacity="0.35" />
+    </filter>
+  </defs>
+
+  <!-- Background Pill Soft Circle -->
+  <rect x="2" y="2" width="44" height="44" rx="14" fill="url(#clientBg)" filter="url(#clientGlow)" />
+  <rect x="2" y="2" width="44" height="44" rx="14" stroke="rgba(255,255,255,0.3)" stroke-width="1.5" />
+
+  <!-- Partnership / Client Figures -->
+  <!-- Left User -->
+  <circle cx="19" cy="18" r="4.5" fill="#FFFFFF" />
+  <path d="M12 30C12 26.134 15.134 23 19 23C21.05 23 22.88 23.88 24.16 25.29C23.42 26.65 23 28.23 23 30H12Z" fill="#d1fae5" />
+
+  <!-- Right User (Front) -->
+  <circle cx="28" cy="20" r="4.5" fill="#FFFFFF" />
+  <path d="M21 32C21 28.134 24.134 25 28 25C31.866 25 35 28.134 35 32H21Z" fill="#FFFFFF" />
+
+  <!-- Golden 5-Star Rating Emblem in Top Corner -->
+  <path d="M33 11L34.2 13.5L37 13.9L35 15.8L35.5 18.5L33 17.2L30.5 18.5L31 15.8L29 13.9L31.8 13.5L33 11Z" fill="url(#clientGold)" />
+</svg>

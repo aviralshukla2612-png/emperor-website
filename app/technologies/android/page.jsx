@@ -1,5 +1,4 @@
 import TechnologyPageContent from '../../../components/services/TechnologyPageContent';
-import { AndroidLogo } from '../../../components/ui/TechLogos';
 
 export const metadata = {
   title: 'Native Android App Development | Emperor Smart Solutions',
@@ -61,7 +60,8 @@ export default function AndroidPage() {
     <TechnologyPageContent 
       techName="Android"
       badgeText="NATIVE ANDROID SERVICES"
-      LogoComponent={AndroidLogo}
+      LogoComponent="AndroidLogo"
+      bgImage="/images/android_hero.jpg"
       heroTitleSpan1="Native, High-Impact "
       heroTitleSpan2="Android Mobile Solutions"
       heroDescription="Develop native Android applications with Kotlin and Jetpack Compose, delivering fluid user experiences, hardware integration, and store compliance."

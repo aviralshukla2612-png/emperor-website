@@ -1,0 +1,62 @@
+version: '3.8'
+
+services:
+  emperor-postgres:
+    image: postgres:16-alpine
+    container_name: emperor-prod-postgres
+    restart: always
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-emperor_admin}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-emperor_secure_pass_2026}
+      POSTGRES_DB: ${POSTGRES_DB:-emperor_db}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "${DB_PORT:-5432}:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-emperor_admin} -d ${POSTGRES_DB:-emperor_db}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - emperor-network
+
+  emperor-backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: emperor-prod-backend
+    restart: always
+    depends_on:
+      emperor-postgres:
+        condition: service_healthy
+    environment:
+      NODE_ENV: production
+      PORT: 4000
+      DATABASE_URL: "postgresql://${POSTGRES_USER:-emperor_admin}:${POSTGRES_PASSWORD:-emperor_secure_pass_2026}@emperor-postgres:5432/${POSTGRES_DB:-emperor_db}?schema=public"
+      JWT_ACCESS_SECRET: ${JWT_ACCESS_SECRET}
+      JWT_REFRESH_SECRET: ${JWT_REFRESH_SECRET}
+      JWT_ACCESS_EXPIRATION: ${JWT_ACCESS_EXPIRATION:-15m}
+      JWT_REFRESH_EXPIRATION: ${JWT_REFRESH_EXPIRATION:-7d}
+      CORS_ORIGIN: ${CORS_ORIGIN:-https://emperorsmartsolutions.com}
+      UPLOAD_DIR: "/usr/src/app/uploads"
+      RESUME_DIR: "/usr/src/app/private_uploads/resumes"
+      EMAIL_PROVIDER: ${EMAIL_PROVIDER:-console}
+      EMAIL_FROM: ${EMAIL_FROM:-noreply@emperorsmartsolutions.com}
+      ADMIN_NOTIFICATION_EMAIL: ${ADMIN_NOTIFICATION_EMAIL:-admin@emperorsmartsolutions.com}
+    volumes:
+      - uploads_data:/usr/src/app/uploads
+      - resumes_data:/usr/src/app/private_uploads/resumes
+    ports:
+      - "4000:4000"
+    networks:
+      - emperor-network
+
+volumes:
+  postgres_data:
+  uploads_data:
+  resumes_data:
+
+networks:
+  emperor-network:
+    driver: bridge

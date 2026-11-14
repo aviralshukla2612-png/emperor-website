@@ -1,4 +1,5 @@
-import CustomSoftwareContent from '../../../components/services/CustomSoftwareContent';
+import ServicePageTemplate from '../../../components/services/ServicePageTemplate';
+import { iotConfig } from '../../../data/servicePagesData';
 
 export const metadata = {
   title: 'IoT App Development & Connected Devices | Emperor Smart Solutions',
@@ -6,5 +7,5 @@ export const metadata = {
 };
 
 export default function IoTPage() {
-  return <CustomSoftwareContent />;
+  return <ServicePageTemplate config={iotConfig} />;
 }

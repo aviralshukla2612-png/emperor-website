@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" fill="none">
+  <defs>
+    <linearGradient id="techBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stopColor="#8b5cf6" />
+      <stop offset="50%" stopColor="#7c3aed" />
+      <stop offset="100%" stopColor="#6d28d9" />
+    </linearGradient>
+    <linearGradient id="techCore" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stopColor="#ec4899" />
+      <stop offset="50%" stopColor="#f43f5e" />
+      <stop offset="100%" stopColor="#fb7185" />
+    </linearGradient>
+    <linearGradient id="techNeon" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stopColor="#38bdf8" />
+      <stop offset="100%" stopColor="#06b6d4" />
+    </linearGradient>
+    <filter id="techGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#7c3aed" flood-opacity="0.35" />
+    </filter>
+  </defs>
+
+  <!-- Background Pill Soft Circle -->
+  <rect x="2" y="2" width="44" height="44" rx="14" fill="url(#techBg)" filter="url(#techGlow)" />
+  <rect x="2" y="2" width="44" height="44" rx="14" stroke="rgba(255,255,255,0.3)" stroke-width="1.5" />
+
+  <!-- Microchip Outer Bus Lines -->
+  <path d="M19 10V14M24 10V14M29 10V14" stroke="#c4b5fd" stroke-width="2" stroke-linecap="round" />
+  <path d="M19 34V38M24 34V38M29 34V38" stroke="#c4b5fd" stroke-width="2" stroke-linecap="round" />
+  <path d="M10 19H14M10 24H14M10 29H14" stroke="#c4b5fd" stroke-width="2" stroke-linecap="round" />
+  <path d="M34 19H38M34 24H38M34 29H38" stroke="#c4b5fd" stroke-width="2" stroke-linecap="round" />
+
+  <!-- Microchip Body -->
+  <rect x="14" y="14" width="20" height="20" rx="5" fill="#2e1065" stroke="url(#techNeon)" stroke-width="1.5" />
+
+  <!-- Processor Silicon Core with Magenta/Rose Gradient -->
+  <rect x="18" y="18" width="12" height="12" rx="3" fill="url(#techCore)" />
+  
+  <!-- AI / Tech Glowing Node -->
+  <circle cx="24" cy="24" r="2.5" fill="#FFFFFF" />
+</svg>

@@ -171,7 +171,7 @@ export default function LaptopScrollAnimation() {
     >
       {/* Full-viewport Canvas — laptop in the foreground */}
       <canvas
-        ref={canvasRef}
+        ref={canvasRef}cd 
         className={`w-full h-full transition-opacity duration-700 ease-out ${isReady ? 'opacity-100' : 'opacity-0'}`}
       />
     </div>

@@ -1,10 +1,11 @@
-import CustomSoftwareContent from '../../../components/services/CustomSoftwareContent';
+import ServicePageTemplate from '../../../components/services/ServicePageTemplate';
+import { webDevConfig } from '../../../data/servicePagesData';
 
 export const metadata = {
-  title: 'Web Application Development | Emperor Smart Solutions',
-  description: 'Ultra-fast Next.js, React, and Node.js web applications engineered for speed, SEO, and conversion.',
+  title: 'Next.js 15 Web Development & Cloud Platforms | Emperor Smart Solutions',
+  description: 'Scalable Next.js 15 web applications, headless frontends, progressive web apps, and enterprise portals engineered for perfect Core Web Vitals.',
 };
 
 export default function WebDevelopmentPage() {
-  return <CustomSoftwareContent />;
+  return <ServicePageTemplate config={webDevConfig} />;
 }

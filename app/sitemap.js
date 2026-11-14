@@ -1,0 +1,145 @@
+export const dynamic = 'force-static';
+
+export default function sitemap() {
+  const baseUrl = 'https://emperorsmartsolutions.com';
+  const lastModified = new Date();
+
+  // Master list of all site routes with priority and changeFrequency
+  const routes = [
+    // Core & Landing
+    { url: '', priority: 1.0, changeFrequency: 'daily' },
+    { url: '/sitemap', priority: 0.8, changeFrequency: 'weekly' },
+    { url: '/portfolio', priority: 0.9, changeFrequency: 'weekly' },
+    { url: '/about', priority: 0.9, changeFrequency: 'weekly' },
+    { url: '/contact', priority: 0.9, changeFrequency: 'monthly' },
+    { url: '/case-studies', priority: 0.85, changeFrequency: 'weekly' },
+    { url: '/testimonials', priority: 0.8, changeFrequency: 'weekly' },
+    { url: '/blog', priority: 0.85, changeFrequency: 'daily' },
+    { url: '/blog/how-to-choose-the-best-website-development-company-for-your-business-in-2026', priority: 0.85, changeFrequency: 'weekly' },
+    { url: '/insights/how-to-choose-the-best-website-development-company-for-your-business-in-2026', priority: 0.85, changeFrequency: 'weekly' },
+    { url: '/blog/how-to-choose-ecommerce-website-development-company', priority: 0.85, changeFrequency: 'weekly' },
+    { url: '/insights/how-to-choose-ecommerce-website-development-company', priority: 0.85, changeFrequency: 'weekly' },
+    { url: '/privacy-policy', priority: 0.4, changeFrequency: 'monthly' },
+    { url: '/terms', priority: 0.4, changeFrequency: 'monthly' },
+    { url: '/security', priority: 0.4, changeFrequency: 'monthly' },
+
+    // AI & Cognitive Solutions
+    { url: '/ai/rag-as-a-service', priority: 0.9, changeFrequency: 'weekly' },
+    { url: '/rag-as-a-service', priority: 0.9, changeFrequency: 'weekly' },
+    { url: '/ai/applied-ai', priority: 0.85, changeFrequency: 'weekly' },
+    { url: '/ai/generative-ai', priority: 0.85, changeFrequency: 'weekly' },
+    { url: '/ai/agentic-ai', priority: 0.85, changeFrequency: 'weekly' },
+    { url: '/ai/vibe-coding', priority: 0.85, changeFrequency: 'weekly' },
+
+    // Core Engineering & Services
+    { url: '/services', priority: 0.9, changeFrequency: 'weekly' },
+    { url: '/services/software-development', priority: 0.85, changeFrequency: 'weekly' },
+    { url: '/services/custom-software-development', priority: 0.85, changeFrequency: 'weekly' },
+    { url: '/services/mobile-application', priority: 0.85, changeFrequency: 'weekly' },
+    { url: '/services/product-engineering', priority: 0.8, changeFrequency: 'weekly' },
+    { url: '/services/full-stack-development', priority: 0.8, changeFrequency: 'weekly' },
+    { url: '/services/cloud-engineering', priority: 0.85, changeFrequency: 'weekly' },
+    { url: '/services/devops', priority: 0.8, changeFrequency: 'weekly' },
+    { url: '/services/infrastructure', priority: 0.8, changeFrequency: 'weekly' },
+    { url: '/services/cybersecurity', priority: 0.85, changeFrequency: 'weekly' },
+    { url: '/services/ai-solutions', priority: 0.85, changeFrequency: 'weekly' },
+    { url: '/services/data-solutions', priority: 0.8, changeFrequency: 'weekly' },
+    { url: '/services/consulting', priority: 0.8, changeFrequency: 'weekly' },
+    { url: '/services/enterprise-mobility', priority: 0.8, changeFrequency: 'weekly' },
+    { url: '/enterprise-mobility', priority: 0.8, changeFrequency: 'weekly' },
+    { url: '/services/web-development', priority: 0.8, changeFrequency: 'weekly' },
+    { url: '/services/testing-qa-services', priority: 0.75, changeFrequency: 'weekly' },
+    { url: '/services/ui-ux-design', priority: 0.75, changeFrequency: 'weekly' },
+    { url: '/services/iot-app-development', priority: 0.75, changeFrequency: 'weekly' },
+    { url: '/services/mern-stack', priority: 0.75, changeFrequency: 'weekly' },
+    { url: '/services/mean-stack', priority: 0.75, changeFrequency: 'weekly' },
+    { url: '/services/digital-transformation', priority: 0.8, changeFrequency: 'weekly' },
+    { url: '/laravel-development', priority: 0.8, changeFrequency: 'weekly' },
+
+    // Extended Services
+    { url: '/services/business-intelligence', priority: 0.8, changeFrequency: 'weekly' },
+    { url: '/services/crm-development', priority: 0.8, changeFrequency: 'weekly' },
+    { url: '/services/on-demand-app', priority: 0.8, changeFrequency: 'weekly' },
+    { url: '/services/non-profit', priority: 0.7, changeFrequency: 'weekly' },
+    { url: '/services/ecommerce', priority: 0.8, changeFrequency: 'weekly' },
+    { url: '/services/video-streaming', priority: 0.75, changeFrequency: 'weekly' },
+
+    // Technologies
+    { url: '/technologies', priority: 0.85, changeFrequency: 'weekly' },
+    { url: '/technologies/php', priority: 0.75, changeFrequency: 'monthly' },
+    { url: '/technologies/laravel', priority: 0.8, changeFrequency: 'monthly' },
+    { url: '/technologies/codeigniter', priority: 0.7, changeFrequency: 'monthly' },
+    { url: '/technologies/nodejs', priority: 0.8, changeFrequency: 'monthly' },
+    { url: '/technologies/reactjs', priority: 0.8, changeFrequency: 'monthly' },
+    { url: '/technologies/vuejs', priority: 0.75, changeFrequency: 'monthly' },
+    { url: '/technologies/nextjs', priority: 0.85, changeFrequency: 'monthly' },
+    { url: '/technologies/python', priority: 0.85, changeFrequency: 'monthly' },
+    { url: '/technologies/django', priority: 0.8, changeFrequency: 'monthly' },
+    { url: '/technologies/aspnet', priority: 0.75, changeFrequency: 'monthly' },
+    { url: '/technologies/angular', priority: 0.75, changeFrequency: 'monthly' },
+    { url: '/technologies/android', priority: 0.8, changeFrequency: 'monthly' },
+    { url: '/technologies/ios', priority: 0.8, changeFrequency: 'monthly' },
+    { url: '/technologies/react-native', priority: 0.8, changeFrequency: 'monthly' },
+    { url: '/technologies/flutter', priority: 0.8, changeFrequency: 'monthly' },
+
+    // Industries
+    { url: '/industries', priority: 0.85, changeFrequency: 'weekly' },
+    { url: '/industries/retail', priority: 0.8, changeFrequency: 'weekly' },
+    { url: '/retail', priority: 0.8, changeFrequency: 'weekly' },
+    { url: '/industries/ecommerce', priority: 0.8, changeFrequency: 'weekly' },
+    { url: '/industries/real-estate', priority: 0.8, changeFrequency: 'weekly' },
+    { url: '/real-estate', priority: 0.8, changeFrequency: 'weekly' },
+    { url: '/industries/fintech', priority: 0.85, changeFrequency: 'weekly' },
+    { url: '/fintech', priority: 0.85, changeFrequency: 'weekly' },
+    { url: '/industries/healthcare', priority: 0.85, changeFrequency: 'weekly' },
+    { url: '/healthcare', priority: 0.85, changeFrequency: 'weekly' },
+    { url: '/industries/gis', priority: 0.75, changeFrequency: 'weekly' },
+    { url: '/gis', priority: 0.75, changeFrequency: 'weekly' },
+    { url: '/industries/education', priority: 0.8, changeFrequency: 'weekly' },
+    { url: '/education', priority: 0.8, changeFrequency: 'weekly' },
+    { url: '/industries/logistics', priority: 0.8, changeFrequency: 'weekly' },
+    { url: '/logistics', priority: 0.8, changeFrequency: 'weekly' },
+    { url: '/industries/procurement', priority: 0.75, changeFrequency: 'weekly' },
+    { url: '/industries/non-profit', priority: 0.7, changeFrequency: 'weekly' },
+    { url: '/industries/hr', priority: 0.75, changeFrequency: 'weekly' },
+
+    // Hire Developers
+    { url: '/hire', priority: 0.85, changeFrequency: 'weekly' },
+    { url: '/hire/ai-developers', priority: 0.85, changeFrequency: 'weekly' },
+    { url: '/hire/cursor-ai-developers', priority: 0.85, changeFrequency: 'weekly' },
+    { url: '/hire/lovable-developers', priority: 0.85, changeFrequency: 'weekly' },
+    { url: '/hire/claude-code-developers', priority: 0.85, changeFrequency: 'weekly' },
+    { url: '/hire/gemini-ai-developers', priority: 0.85, changeFrequency: 'weekly' },
+    { url: '/hire/vibe-coding-developers', priority: 0.85, changeFrequency: 'weekly' },
+    { url: '/hire/mean-stack-developers', priority: 0.75, changeFrequency: 'weekly' },
+    { url: '/hire/reactjs-developers', priority: 0.8, changeFrequency: 'weekly' },
+    { url: '/hire/nextjs-developers', priority: 0.85, changeFrequency: 'weekly' },
+    { url: '/hire/vuejs-developers', priority: 0.75, changeFrequency: 'weekly' },
+    { url: '/hire/angular-developers', priority: 0.75, changeFrequency: 'weekly' },
+    { url: '/hire/django-developers', priority: 0.8, changeFrequency: 'weekly' },
+    { url: '/hire/nodejs-developers', priority: 0.8, changeFrequency: 'weekly' },
+    { url: '/hire/python-developers', priority: 0.85, changeFrequency: 'weekly' },
+    { url: '/hire/laravel-developers', priority: 0.8, changeFrequency: 'weekly' },
+    { url: '/hire/aws-developers', priority: 0.8, changeFrequency: 'weekly' },
+    { url: '/hire/dotnet-developers', priority: 0.75, changeFrequency: 'weekly' },
+    { url: '/hire/ios-developers', priority: 0.8, changeFrequency: 'weekly' },
+    { url: '/hire/android-developers', priority: 0.8, changeFrequency: 'weekly' },
+    { url: '/hire/react-native-developers', priority: 0.8, changeFrequency: 'weekly' },
+    { url: '/hire/flutter-developers', priority: 0.8, changeFrequency: 'weekly' },
+
+    // About & Company
+    { url: '/careers', priority: 0.75, changeFrequency: 'weekly' },
+    { url: '/about/careers', priority: 0.75, changeFrequency: 'weekly' },
+    { url: '/about/life-at-emperor', priority: 0.7, changeFrequency: 'monthly' },
+    { url: '/about/methodology', priority: 0.7, changeFrequency: 'monthly' },
+    { url: '/about/upskilling', priority: 0.65, changeFrequency: 'monthly' },
+    { url: '/about/social-services', priority: 0.65, changeFrequency: 'monthly' },
+  ];
+
+  return routes.map((route) => ({
+    url: `${baseUrl}${route.url}${route.url ? '/' : ''}`,
+    lastModified,
+    changeFrequency: route.changeFrequency,
+    priority: route.priority,
+  }));
+}

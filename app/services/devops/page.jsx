@@ -1,10 +1,11 @@
-import CloudDevOpsContent from '../../../components/services/CloudDevOpsContent';
+import ServicePageTemplate from '../../../components/services/ServicePageTemplate';
+import { devopsConfig } from '../../../data/servicePagesData';
 
 export const metadata = {
-  title: 'DevOps & Kubernetes Cloud Services | Emperor Smart Solutions',
-  description: 'Automated CI/CD pipelines, Kubernetes container orchestration, and Infrastructure-as-Code (Terraform).',
+  title: 'DevOps Engineering, Kubernetes & CI/CD Cloud Automation | Emperor Smart Solutions',
+  description: 'Automated Terraform infrastructure, containerized Kubernetes orchestration, zero-downtime CI/CD deployment pipelines, and 24/7 site reliability engineering.',
 };
 
 export default function DevOpsPage() {
-  return <CloudDevOpsContent />;
+  return <ServicePageTemplate config={devopsConfig} />;
 }

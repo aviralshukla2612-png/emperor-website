@@ -1,8 +1,42 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import AnimatedButton from './ui/AnimatedButton';
+
+// Count-up Animated Percentage component
+function AnimatedCounter({ target, isVisible }) {
+  const [count, setCount] = useState(0);
+
+  useEffect(() => {
+    if (!isVisible) {
+      setCount(0);
+      return;
+    }
+
+    let startTimestamp = null;
+    const duration = 1400; // 1.4 seconds
+
+    const step = (timestamp) => {
+      if (!startTimestamp) startTimestamp = timestamp;
+      const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+      // Ease out cubic function for smooth deceleration
+      const easedProgress = 1 - Math.pow(1 - progress, 3);
+      setCount(Math.floor(easedProgress * target));
+
+      if (progress < 1) {
+        window.requestAnimationFrame(step);
+      } else {
+        setCount(target);
+      }
+    };
+
+    const animId = window.requestAnimationFrame(step);
+    return () => window.cancelAnimationFrame(animId);
+  }, [target, isVisible]);
+
+  return <span>{count}%</span>;
+}
 
 // High-Fidelity Brand Logos
 const CursorLogo = () => (
@@ -117,15 +151,11 @@ const GeminiLogo = () => (
 const HuggingFaceLogo = () => (
   <svg className="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none">
     <circle cx="12" cy="12" r="9.5" fill="#facc15" />
-    {/* Eyes */}
     <circle cx="8.5" cy="10" r="1.5" fill="#1e293b" />
     <circle cx="15.5" cy="10" r="1.5" fill="#1e293b" />
-    {/* Smile */}
     <path d="M8 14c1.5 2 6.5 2 8 0" stroke="#1e293b" strokeWidth="1.5" strokeLinecap="round" />
-    {/* Blushing cheeks */}
     <circle cx="6" cy="13" r="1.2" fill="#f43f5e" opacity="0.6" />
     <circle cx="18" cy="13" r="1.2" fill="#f43f5e" opacity="0.6" />
-    {/* Hugging hands */}
     <path d="M4 16c1.5-1 3-1 4 1M20 16c-1.5-1-3-1-4 1" stroke="#ca8a04" strokeWidth="1.8" strokeLinecap="round" />
   </svg>
 );
@@ -161,6 +191,9 @@ const AI_GROUPS_DATA = [
     id: 'assisted-dev',
     title: 'AI-Assisted Software Development',
     isElevated: false,
+    accentColor: '#38bdf8', // Cyan / Electric Blue
+    borderColor: 'rgba(56, 189, 248, 0.4)',
+    glowColor: 'rgba(56, 189, 248, 0.18)',
     items: [
       { name: 'Cursor AI', percentage: 95, icon: CursorLogo },
       { name: 'Claude Code', percentage: 94, icon: ClaudeLogo },
@@ -171,7 +204,10 @@ const AI_GROUPS_DATA = [
   {
     id: 'fast-builds',
     title: 'AI Agents for Fast Product Builds',
-    isElevated: true, // Matching screenshot elevation
+    isElevated: false,
+    accentColor: '#f59e0b', // Warm Amber / Gold
+    borderColor: 'rgba(245, 158, 11, 0.4)',
+    glowColor: 'rgba(245, 158, 11, 0.18)',
     items: [
       { name: 'Lovable', percentage: 88, icon: LovableLogo },
       { name: 'Replit', percentage: 80, icon: ReplitLogo },
@@ -183,6 +219,9 @@ const AI_GROUPS_DATA = [
     id: 'developer-productivity',
     title: 'AI for Developer Productivity',
     isElevated: false,
+    accentColor: '#a855f7', // Violet / Purple
+    borderColor: 'rgba(168, 85, 247, 0.4)',
+    glowColor: 'rgba(168, 85, 247, 0.18)',
     items: [
       { name: 'ChatGPT', percentage: 98, icon: ChatGPTLogo },
       { name: 'Claude', percentage: 95, icon: ClaudeLogo },
@@ -194,6 +233,9 @@ const AI_GROUPS_DATA = [
     id: 'workflow-automation',
     title: 'AI Workflow Automation',
     isElevated: false,
+    accentColor: '#10b981', // Emerald / Mint Green
+    borderColor: 'rgba(16, 185, 129, 0.4)',
+    glowColor: 'rgba(16, 185, 129, 0.18)',
     items: [
       { name: 'n8n', percentage: 95, icon: N8NLogo },
       { name: 'LangChain', percentage: 92, icon: LangChainLogo },
@@ -204,101 +246,137 @@ const AI_GROUPS_DATA = [
 
 export default function AIToolsSection() {
   const [hoveredItem, setHoveredItem] = useState(null);
+  const [isVisible, setIsVisible] = useState(false);
+  const sectionRef = useRef(null);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        setIsVisible(entry.isIntersecting);
+      },
+      { threshold: 0.15 }
+    );
+
+    if (sectionRef.current) {
+      observer.observe(sectionRef.current);
+    }
+
+    return () => {
+      if (sectionRef.current) observer.disconnect();
+    };
+  }, []);
 
   return (
-    <section className="relative py-20 sm:py-24 px-4 sm:px-6 lg:px-8 bg-white border-t border-slate-100 overflow-hidden">
-      {/* Background Soft Ambience */}
-      <div className="absolute inset-0 pointer-events-none select-none overflow-hidden" aria-hidden="true">
-        <div className="absolute top-10 left-1/2 -translate-x-1/2 w-[800px] h-[350px] bg-radial from-indigo-50/40 via-purple-50/20 to-transparent blur-3xl" />
-      </div>
+    <section 
+      ref={sectionRef} 
+      className="relative py-14 sm:py-20 md:py-24 px-3 sm:px-6 lg:px-8 bg-[#060709] text-white overflow-hidden"
+    >
+      {/* FLOATING LUXURY ISLAND CONTAINER IN PURE DEEP OBSIDIAN DARK */}
+      <div className="relative max-w-7xl mx-auto rounded-[28px] sm:rounded-[36px] lg:rounded-[44px] bg-[#090B11]/98 border border-white/[0.12] p-6 sm:p-10 lg:p-14 overflow-hidden shadow-[0_30px_90px_rgba(0,0,0,0.95),inset_0_1px_1px_rgba(255,255,255,0.15)]">
+        
+        {/* Subtle Ambient Radial Lighting Inside Container */}
+        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[750px] h-[260px] bg-[radial-gradient(ellipse_at_top,rgba(255,255,255,0.03)_0%,transparent_70%)] blur-2xl pointer-events-none" />
+        <div className="absolute inset-0 opacity-[0.025] unified-bg-matrix pointer-events-none" />
 
-      <div className="relative z-10 max-w-7xl mx-auto">
-        {/* ===================================================
-            SECTION HEADER: Heading + Description + Right CTA
-           =================================================== */}
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 mb-12 sm:mb-16">
-          <div className="max-w-3xl">
-            <h2 className="text-3xl sm:text-4xl md:text-[44px] font-extrabold tracking-[-0.03em] text-slate-950 leading-[1.15]">
-              <span>AI Tools That Supercharge Our </span>
-              <span className="bg-gradient-to-r from-slate-950 via-slate-700 to-slate-400 bg-clip-text text-transparent">
-                Product
-              </span>
-              <span> Development</span>
-            </h2>
-            <p className="mt-3 sm:mt-4 text-base sm:text-[17px] text-slate-600 font-normal leading-relaxed">
-              We combine AI tools, agents, and engineering expertise to move your product from idea to execution in days.
-            </p>
+        <div className="relative z-10">
+          {/* SECTION HEADER - CLEAN HIGH-CONTRAST CRISP WHITE TYPOGRAPHY */}
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 mb-12 sm:mb-14">
+            <div className="max-w-3xl">
+              <h2 className="text-3xl sm:text-4xl md:text-[46px] font-black tracking-tight text-white leading-tight">
+                <span>AI Tools That Supercharge Our </span>
+                <span className="text-gradient-silver block sm:inline">
+                  Product Development
+                </span>
+              </h2>
+              <p className="mt-3 sm:mt-4 text-base sm:text-[17px] text-[#94A3B8] font-normal leading-relaxed">
+                We combine AI tools, agents, and engineering expertise to move your product from idea to execution in days.
+              </p>
+            </div>
+
+            <div className="shrink-0">
+              <AnimatedButton href="/contact" size="sm" showArrow={true}>
+                Talk to our AI Experts
+              </AnimatedButton>
+            </div>
           </div>
 
-          {/* Right CTA Button: Talk to our AI Experts */}
-          <div className="shrink-0">
-            <AnimatedButton href="/contact" size="sm" showArrow={true}>
-              Talk to our AI Experts
-            </AnimatedButton>
-          </div>
-        </div>
+          {/* 4-COLUMN AI TOOL GRID - CONTINUOUS FLOWING ANIMATED BORDER BEAM AROUND EACH SQUARE */}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 items-start">
+            {AI_GROUPS_DATA.map((group) => {
+              return (
+                <div
+                  key={group.id}
+                  className="relative p-[1.5px] rounded-2xl overflow-hidden transition-all duration-300 group/card hover:-translate-y-1.5"
+                  style={{
+                    boxShadow: `0 15px 35px rgba(0,0,0,0.6), 0 0 25px ${group.glowColor}`
+                  }}
+                >
+                  {/* Rotating Conic Laser Beam Flowing Along Perimeter */}
+                  <div 
+                    className="absolute inset-[-150%] animate-[spin_5s_linear_infinite] pointer-events-none"
+                    style={{
+                      background: `conic-gradient(from 0deg, transparent 0 290deg, ${group.borderColor} 330deg, ${group.accentColor} 360deg)`
+                    }}
+                  />
 
-        {/* ===================================================
-            4-COLUMN AI TOOL GRID
-           =================================================== */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 items-start">
-          {AI_GROUPS_DATA.map((group) => {
-            return (
-              <div
-                key={group.id}
-                className={`relative flex flex-col justify-between p-6 sm:p-7 rounded-2xl bg-white border border-slate-200/90 transition-all duration-300 ${
-                  group.isElevated
-                    ? 'shadow-[0_20px_45px_-10px_rgba(0,0,0,0.1)] -translate-y-1.5 border-slate-300/80'
-                    : 'shadow-[0_4px_20px_rgba(0,0,0,0.03)] hover:shadow-[0_16px_36px_-10px_rgba(0,0,0,0.08)] hover:-translate-y-1'
-                }`}
-              >
-                {/* Column Heading */}
-                <h3 className="text-[17px] font-bold text-slate-950 tracking-tight leading-snug mb-7 min-h-[48px]">
-                  {group.title}
-                </h3>
+                  {/* Subtle Static Border Track Underneath */}
+                  <div 
+                    className="absolute inset-0 rounded-2xl pointer-events-none" 
+                    style={{ border: `1px solid ${group.borderColor}` }}
+                  />
 
-                {/* List of Tools */}
-                <div className="space-y-4">
-                  {group.items.map((tool) => {
-                    const Icon = tool.icon;
-                    const isHovered = hoveredItem === `${group.id}-${tool.name}`;
-                    return (
-                      <div
-                        key={tool.name}
-                        onMouseEnter={() => setHoveredItem(`${group.id}-${tool.name}`)}
-                        onMouseLeave={() => setHoveredItem(null)}
-                        className="group flex items-center justify-between gap-3 py-1 cursor-pointer select-none"
-                      >
-                        {/* Left: Colorful Logo + Tool Name */}
-                        <div className="flex items-center gap-3 shrink-0">
-                          <div className="w-6 h-6 flex items-center justify-center transition-transform duration-200 group-hover:scale-115">
-                            <Icon />
+                  {/* Inner Dark Surface Card Content */}
+                  <div className="relative z-10 flex flex-col justify-between p-6 sm:p-7 rounded-[15px] bg-[#0A0D15]/95 backdrop-blur-md h-full">
+                    {/* Column Heading */}
+                    <h3 className="text-[17px] font-bold text-white tracking-tight leading-snug mb-7 min-h-[48px]">
+                      {group.title}
+                    </h3>
+
+                    {/* List of Tools */}
+                    <div className="space-y-4">
+                      {group.items.map((tool) => {
+                        const Icon = tool.icon;
+                        const isHovered = hoveredItem === `${group.id}-${tool.name}`;
+                        return (
+                          <div
+                            key={tool.name}
+                            onMouseEnter={() => setHoveredItem(`${group.id}-${tool.name}`)}
+                            onMouseLeave={() => setHoveredItem(null)}
+                            className="group flex items-center justify-between gap-3 py-1.5 px-2 -mx-2 rounded-xl transition-all duration-200 hover:bg-white/[0.06] cursor-pointer select-none"
+                          >
+                            {/* Left: Logo + Tool Name */}
+                            <div className="flex items-center gap-3 shrink-0">
+                              <div className="w-6 h-6 flex items-center justify-center transition-transform duration-200 group-hover:scale-115">
+                                <Icon />
+                              </div>
+                              <span className="text-[14.5px] font-medium text-slate-200 group-hover:text-white group-hover:font-semibold transition-colors">
+                                {tool.name}
+                              </span>
+                            </div>
+
+                            {/* Middle: Horizontal Progress Bar & Divider */}
+                            <div className="flex-1 mx-2.5 relative flex items-center">
+                              <div className="w-full h-[3px] bg-white/[0.08] rounded-full overflow-hidden">
+                                <div 
+                                  className="h-full bg-gradient-to-r from-[#FFFFFF] via-[#E2E8F0] to-[#94A3B8] transition-all duration-1000 ease-out rounded-full shadow-[0_0_8px_rgba(255,255,255,0.5)]"
+                                  style={{ width: isVisible ? `${tool.percentage}%` : '0%' }}
+                                />
+                              </div>
+                            </div>
+
+                            {/* Right: Animated Percentage Value */}
+                            <span className="text-[14px] font-mono font-medium text-[#C8CDD4] tabular-nums shrink-0 group-hover:text-white group-hover:font-bold transition-all w-9 text-right">
+                              <AnimatedCounter target={tool.percentage} isVisible={isVisible} />
+                            </span>
                           </div>
-                          <span className="text-[14.5px] font-medium text-slate-900 group-hover:text-black group-hover:font-semibold transition-colors">
-                            {tool.name}
-                          </span>
-                        </div>
-
-                        {/* Middle: Horizontal Divider Line */}
-                        <div className="flex-1 mx-2 relative flex items-center">
-                          <div className="w-full h-px bg-slate-200" />
-                          <div 
-                            className="absolute left-0 h-[1.5px] bg-slate-900 transition-all duration-500 ease-out rounded-full"
-                            style={{ width: isHovered ? '100%' : '0%' }}
-                          />
-                        </div>
-
-                        {/* Right: Percentage Value */}
-                        <span className="text-[14px] font-medium text-slate-900 tabular-nums shrink-0 group-hover:font-bold transition-all">
-                          {tool.percentage}%
-                        </span>
-                      </div>
-                    );
-                  })}
+                        );
+                      })}
+                    </div>
+                  </div>
                 </div>
-              </div>
-            );
-          })}
+              );
+            })}
+          </div>
         </div>
       </div>
     </section>

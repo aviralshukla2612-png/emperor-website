@@ -1,98 +1,135 @@
 'use client';
 
-import { useState, useEffect, useRef } from 'react';
+import React, { useEffect, useState, useRef } from 'react';
 
 /**
  * AnimatedCounter
- * Animates number count up from 0 to target value whenever it enters the viewport.
- * Resets and re-runs every time the user scrolls back into view.
- * 
- * @param {string|number} value - e.g. "50+", "30+", "100%", 50
- * @param {number} duration - Animation duration in ms (default: 1600ms)
- * @param {string} className - Additional CSS classes
+ * Smoothly animates numbers from 0 to target when scrolled into viewport.
+ * Supports both `end={50} suffix="+"` and `value="50+"`.
  */
-export default function AnimatedCounter({ value, duration = 1600, className = '' }) {
+export default function AnimatedCounter({ 
+  value,
+  end, 
+  target,
+  decimals,
+  duration = 2000, 
+  prefix = '', 
+  suffix = '',
+  className = '' 
+}) {
+  // Resolve target number, prefix, and suffix
+  let targetNum = 0;
+  let resolvedPrefix = prefix;
+  let resolvedSuffix = suffix;
+  let resolvedDecimals = decimals;
+
+  if (typeof end === 'number') {
+    targetNum = end;
+  } else if (typeof target === 'number') {
+    targetNum = target;
+  } else if (value !== undefined && value !== null) {
+    const str = String(value).trim();
+    // Match optional prefix, number (with decimals/commas), and optional suffix
+    const match = str.match(/^([^\d.-]*)([\d,.]+)(.*)$/);
+    if (match) {
+      if (!resolvedPrefix && match[1]) resolvedPrefix = match[1];
+      const parsedNum = parseFloat(match[2].replace(/,/g, ''));
+      targetNum = isNaN(parsedNum) ? 0 : parsedNum;
+      if (!resolvedSuffix && match[3]) resolvedSuffix = match[3];
+
+      // Auto-detect decimals if not explicitly set
+      if (resolvedDecimals === undefined) {
+        const decSplit = match[2].split('.');
+        resolvedDecimals = decSplit.length > 1 ? decSplit[1].length : 0;
+      }
+    } else {
+      const parsed = parseFloat(str);
+      targetNum = isNaN(parsed) ? 0 : parsed;
+    }
+  }
+
+  if (resolvedDecimals === undefined) {
+    resolvedDecimals = 0;
+  }
+
   const [displayValue, setDisplayValue] = useState(0);
   const elementRef = useRef(null);
-  const animationRef = useRef(null);
-
-  // Extract numeric portion and any non-numeric prefix/suffix (e.g., "50+" -> numeric: 50, suffix: "+")
-  const valueStr = String(value);
-  const match = valueStr.match(/^([^\d]*)([\d,.]+)([^\d]*)$/);
-
-  const prefix = match ? match[1] : '';
-  const numericString = match ? match[2].replace(/,/g, '') : '0';
-  const targetNumber = parseFloat(numericString) || 0;
-  const suffix = match ? match[3] : '';
-  const isDecimal = numericString.includes('.');
+  const [hasAnimated, setHasAnimated] = useState(false);
 
   useEffect(() => {
     const node = elementRef.current;
     if (!node) return;
 
-    let startTime = null;
-
-    const startAnimation = () => {
-      if (animationRef.current) cancelAnimationFrame(animationRef.current);
-      startTime = null;
-
-      const step = (timestamp) => {
-        if (!startTime) startTime = timestamp;
-        const elapsed = timestamp - startTime;
-        const progress = Math.min(elapsed / duration, 1);
-
-        // Cubic ease-out curve for smooth deceleration
-        const easeOut = 1 - Math.pow(1 - progress, 3);
-        const current = targetNumber * easeOut;
-
-        setDisplayValue(current);
-
-        if (progress < 1) {
-          animationRef.current = requestAnimationFrame(step);
-        } else {
-          setDisplayValue(targetNumber);
-        }
-      };
-
-      animationRef.current = requestAnimationFrame(step);
-    };
-
-    const resetAnimation = () => {
-      if (animationRef.current) cancelAnimationFrame(animationRef.current);
-      setDisplayValue(0);
-    };
+    if (typeof IntersectionObserver === 'undefined') {
+      setHasAnimated(true);
+      return;
+    }
 
     const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          startAnimation();
-        } else {
-          resetAnimation();
+      (entries) => {
+        if (entries[0] && entries[0].isIntersecting) {
+          setHasAnimated(true);
+          observer.disconnect();
         }
       },
-      {
-        threshold: 0.2, // Trigger when 20% of element is visible
-      }
+      { threshold: 0.1, rootMargin: '50px' }
     );
 
     observer.observe(node);
 
-    return () => {
-      if (animationRef.current) cancelAnimationFrame(animationRef.current);
+    // If already in viewport on mount, trigger animation immediately
+    const rect = node.getBoundingClientRect();
+    if (rect.top < window.innerHeight && rect.bottom > 0) {
+      setHasAnimated(true);
       observer.disconnect();
-    };
-  }, [targetNumber, duration]);
+    }
 
-  // Format displayed number
-  const formattedNumber = isDecimal
-    ? displayValue.toFixed(1)
-    : Math.floor(displayValue).toString();
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (!hasAnimated) return;
+    if (targetNum === 0) {
+      setDisplayValue(0);
+      return;
+    }
+
+    let startTimestamp = null;
+    let animationFrameId = null;
+
+    // Smooth ease-out cubic
+    const easeOutCubic = (x) => 1 - Math.pow(1 - x, 3);
+
+    const step = (timestamp) => {
+      if (!startTimestamp) startTimestamp = timestamp;
+      const elapsed = timestamp - startTimestamp;
+      const progress = Math.min(elapsed / duration, 1);
+      const easedProgress = easeOutCubic(progress);
+
+      const currentVal = easedProgress * targetNum;
+      setDisplayValue(currentVal);
+
+      if (progress < 1) {
+        animationFrameId = requestAnimationFrame(step);
+      } else {
+        setDisplayValue(targetNum);
+      }
+    };
+
+    animationFrameId = requestAnimationFrame(step);
+
+    return () => {
+      if (animationFrameId) cancelAnimationFrame(animationFrameId);
+    };
+  }, [hasAnimated, targetNum, duration]);
+
+  const formatted = resolvedDecimals > 0 
+    ? displayValue.toFixed(resolvedDecimals) 
+    : Math.floor(displayValue).toLocaleString();
 
   return (
     <span ref={elementRef} className={className}>
-      {prefix}
-      {formattedNumber}
-      {suffix}
+      {resolvedPrefix}{formatted}{resolvedSuffix}
     </span>
   );
 }

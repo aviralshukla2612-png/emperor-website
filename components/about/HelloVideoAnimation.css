@@ -1,0 +1,164 @@
+/* HelloVideoAnimation.css
+ * Cinematic Scroll-Zoom Video Reveal
+ * Emperor Smart Solutions
+ */
+
+.hello-scroll-section {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  min-height: 100vh;
+  background-color: #F7F7F5;
+  color: #08090D;
+  overflow: hidden;
+}
+
+/* Underlying Video Showreel */
+.hello-video-wrapper {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #08090D;
+}
+
+.hello-bg-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  will-change: transform;
+}
+
+/* HTML Zoom Wrapper for 100% Center Pinned Transform Origin */
+.hello-zoom-wrapper {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 5;
+  transform-origin: center center;
+  will-change: transform;
+}
+
+/* SVG Cutout Mask Overlay */
+.hello-svg-overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  will-change: transform;
+}
+
+/* Floating UI Overlay for Eyebrow, Narrative & Scroll Hint */
+.hello-ui-overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 10;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4rem 1.5rem;
+  text-align: center;
+}
+
+@media (min-width: 768px) {
+  .hello-ui-overlay {
+    padding: 5rem 2rem;
+  }
+}
+
+.hello-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 1.25rem;
+  border-radius: 9999px;
+  background: rgba(8, 9, 13, 0.05);
+  border: 1px solid rgba(8, 9, 13, 0.08);
+  color: #525C6B;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  pointer-events: auto;
+}
+
+.hello-pulse-dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 9999px;
+  background: #08090D;
+  animation: helloPulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes helloPulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.4;
+    transform: scale(0.85);
+  }
+}
+
+.hello-subtitle-group {
+  max-width: 36rem;
+  margin: 0 auto;
+  pointer-events: auto;
+}
+
+.hello-hairline {
+  width: 3.5rem;
+  height: 2px;
+  background: rgba(8, 9, 13, 0.15);
+  margin: 0 auto 1.25rem auto;
+}
+
+.hello-subtitle-text {
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #525C6B;
+  font-weight: 400;
+}
+
+@media (min-width: 640px) {
+  .hello-subtitle-text {
+    font-size: 1.15rem;
+  }
+}
+
+.hello-scroll-hint {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #929BAA;
+  margin-top: 1rem;
+}
+
+
+
+/* Accessibility Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  .hello-pulse-dot {
+    animation: none !important;
+  }
+}

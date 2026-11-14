@@ -1,5 +1,4 @@
 import TechnologyPageContent from '../../../components/services/TechnologyPageContent';
-import { ReactLogo } from '../../../components/ui/TechLogos';
 
 export const metadata = {
   title: 'ReactJS Web Application Development | Emperor Smart Solutions',
@@ -61,7 +60,8 @@ export default function ReactJsPage() {
     <TechnologyPageContent 
       techName="React"
       badgeText="REACTJS FRONTEND SERVICES"
-      LogoComponent={ReactLogo}
+      LogoComponent="ReactLogo"
+      bgImage="/images/react_hero.jpg"
       heroTitleSpan1="Interactive, Ultra-Fast "
       heroTitleSpan2="React Web Applications"
       heroDescription="Engineer modern React 18+ web applications, enterprise design systems, and responsive user interfaces with modular component architecture."

@@ -1,4 +1,5 @@
-import RagAsAServiceContent from '../../../components/ai/RagAsAServiceContent';
+import ServicePageTemplate from '../../../components/services/ServicePageTemplate';
+import { ragAsAServiceConfig } from '../../../data/servicePagesData';
 
 export const metadata = {
   title: 'RAG As A Service & Enterprise Knowledge AI | Emperor Smart Solutions',
@@ -6,5 +7,5 @@ export const metadata = {
 };
 
 export default function RagAsAServicePage() {
-  return <RagAsAServiceContent />;
+  return <ServicePageTemplate config={ragAsAServiceConfig} />;
 }

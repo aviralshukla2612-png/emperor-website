@@ -1,58 +1,57 @@
 import TechnologyPageContent from '../../../components/services/TechnologyPageContent';
-import { AngularLogo } from '../../../components/ui/TechLogos';
 
 export const metadata = {
-  title: 'Angular Enterprise Web Development | Emperor Smart Solutions',
-  description: 'Enterprise Angular web application engineering, RxJS state management, TypeScript architecture, and legacy AngularJS migrations.',
+  title: 'Angular Web Application Development | Emperor Smart Solutions',
+  description: 'Enterprise Angular 17+ web applications, RxJS state streams, NgRx state management, and modern TypeScript frontend architecture.',
 };
 
 const ANGULAR_SERVICES = [
   {
     icon: 'Code2',
-    title: 'Enterprise Angular Applications',
-    subtitle: 'TypeScript Single-Page Apps',
-    description: 'Develop large-scale, modular web applications with Angular 17/18 standalone components and strict TypeScript.'
-  },
-  {
-    icon: 'Layers',
-    title: 'RxJS & NgRx State Architecture',
-    subtitle: 'Reactive Stream Management',
-    description: 'Structure complex reactive data flows with RxJS observables and NgRx store for predictable global state.'
+    title: 'Enterprise Angular Web Apps',
+    subtitle: 'Scalable Component Architecture',
+    description: 'Engineer high-throughput enterprise web portals with Angular 17+, Standalone Components, and Signals.'
   },
   {
     icon: 'RefreshCw',
-    title: 'Legacy AngularJS (v1.x) Migration',
-    subtitle: 'Modern Angular Upgrades',
-    description: 'Migrate legacy AngularJS applications to modern Angular 18 with zero disruption to business operations.'
+    title: 'RxJS & NgRx State Management',
+    subtitle: 'Reactive Stream Pipelines',
+    description: 'Structure reactive data flow and complex event streams using RxJS Observables, NgRx Store, and Effects.'
   },
   {
-    icon: 'ShieldCheck',
-    title: 'Angular Security & Role Control',
-    subtitle: 'Guards & Interceptors',
-    description: 'Implement enterprise route guards, HTTP interceptors, CSRF protection, and role-based UI access control.'
+    icon: 'Layers',
+    title: 'Angular Micro-Frontends & Monorepos',
+    subtitle: 'Nx Workspace Architecture',
+    description: 'Manage multi-team enterprise apps using Nx Monorepos, Module Federation, and shared library suites.'
   },
   {
     icon: 'Zap',
-    title: 'Angular Universal SSR & Performance',
-    subtitle: 'Core Web Vitals Speed',
-    description: 'Deploy Angular Universal for server-side rendering, defer blocks, and optimized bundle delivery.'
+    title: 'Angular Performance & SSR',
+    subtitle: 'Hydration & Lazy Loading',
+    description: 'Implement Angular Universal Server-Side Rendering (SSR), non-destructive hydration, and deferrable views.'
   },
   {
-    icon: 'Server',
-    title: 'Micro-Frontend Nx Workspaces',
-    subtitle: 'Monorepo Architecture',
-    description: 'Manage complex multi-team Angular ecosystems using Nx monorepo tooling and shared component libraries.'
+    icon: 'ShieldCheck',
+    title: 'Angular Security & Auth Flow',
+    subtitle: 'OAuth2 & Route Guards',
+    description: 'Secure enterprise Angular apps with OAuth2/OIDC, JWT interceptors, and strict Angular Route Guards.'
+  },
+  {
+    icon: 'Cpu',
+    title: 'Legacy AngularJS Migration',
+    subtitle: 'Modernization to Angular 17+',
+    description: 'Migrate legacy AngularJS (v1.x) systems to modern Angular with zero downtime and incremental upgrades.'
   }
 ];
 
 const ANGULAR_FAQS = [
   {
-    question: 'Why choose Angular for enterprise-grade web platforms?',
-    answer: 'Angular provides a complete opinionated framework with built-in dependency injection, form validation, routing, and RxJS, ensuring consistency across enterprise teams.'
+    question: 'Why build enterprise applications with Angular?',
+    answer: 'Angular provides an out-of-the-box framework with strict TypeScript enforcement, dependency injection, and opinionated structure ideal for enterprise teams.'
   },
   {
-    question: 'Can AngularJS (1.x) apps be upgraded to modern Angular without complete rewrites?',
-    answer: 'Yes, we use Angular hybrid upgrade modules (`@angular/upgrade`), allowing AngularJS and Angular components to coexist during step-by-step migration.'
+    question: 'Can you migrate AngularJS legacy applications to Angular 17+?',
+    answer: 'Yes, we use Angular hybrid upgrade modules (@angular/upgrade), allowing AngularJS and Angular components to coexist during step-by-step migration.'
   }
 ];
 
@@ -61,10 +60,11 @@ export default function AngularPage() {
     <TechnologyPageContent 
       techName="Angular"
       badgeText="ANGULAR ENTERPRISE SERVICES"
-      LogoComponent={AngularLogo}
+      LogoComponent="AngularLogo"
+      bgImage="/images/angular_hero.jpg"
       heroTitleSpan1="Enterprise-Grade "
       heroTitleSpan2="Angular Web Applications"
-      heroDescription="Engineer scalable Angular 18 web applications, reactive RxJS architectures, and enterprise monorepo web solutions built for security and stability."
+      heroDescription="Architect robust enterprise web portals with Angular 17+, RxJS reactive streams, Standalone Components, and Nx monorepos."
       services={ANGULAR_SERVICES}
       faqs={ANGULAR_FAQS}
     />

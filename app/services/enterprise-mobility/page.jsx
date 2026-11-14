@@ -1,4 +1,5 @@
-import EnterpriseMobilityContent from '../../../components/EnterpriseMobilityContent';
+import ServicePageTemplate from '../../../components/services/ServicePageTemplate';
+import { enterpriseMobilityConfig } from '../../../data/servicePagesData';
 
 export const metadata = {
   title: 'Enterprise Mobility Solutions | Emperor Smart Solutions',
@@ -6,5 +7,5 @@ export const metadata = {
 };
 
 export default function ServicesEnterpriseMobilityPage() {
-  return <EnterpriseMobilityContent />;
+  return <ServicePageTemplate config={enterpriseMobilityConfig} />;
 }

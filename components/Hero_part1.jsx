@@ -105,13 +105,13 @@ const STAT_CARDS = [
   {
     id: 'projects',
     label: 'Projects Delivered',
-    value: '50+',
+    value: '100+',
     icon: FolderGit2,
   },
   {
     id: 'clients',
     label: 'Happy Clients',
-    value: '30+',
+    value: '100+',
     icon: Users2,
   },
   {

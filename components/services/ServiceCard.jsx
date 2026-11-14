@@ -7,32 +7,29 @@ import ServiceIcon from './ServiceIcon';
 export default function ServiceCard({ service, index = 0 }) {
   return (
     <div
-      className="group relative flex flex-col justify-between h-full min-h-[380px] sm:min-h-[400px] p-7 sm:p-8 rounded-[24px] bg-white border border-slate-200/90 shadow-[0_4px_20px_rgba(0,0,0,0.03)] hover:shadow-[0_20px_45px_-12px_rgba(15,23,42,0.1)] hover:border-slate-300 transition-all duration-300 ease-out hover:-translate-y-1.5 select-none overflow-hidden"
+      className="group relative flex flex-col justify-between h-full min-h-[380px] sm:min-h-[400px] p-7 sm:p-8 rounded-[24px] bg-[#0B0F17]/95 backdrop-blur-md border border-[rgba(200,205,212,0.12)] shadow-[0_10px_30px_rgba(0,0,0,0.6)] hover:border-[#3b82f6]/40 hover:shadow-[0_20px_45px_rgba(0,0,0,0.85),0_0_25px_rgba(59,130,246,0.12)] transition-all duration-300 ease-out hover:-translate-y-1.5 select-none overflow-hidden"
     >
-      {/* Subtle Top Border Accent on Hover */}
+      {/* Subtle Top Border Royal Blue Accent on Hover */}
       <div 
-        className="absolute inset-x-0 top-0 h-1 rounded-t-[24px] opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-        style={{
-          background: `linear-gradient(90deg, transparent, ${service.accentColor}, transparent)`
-        }}
+        className="absolute inset-x-0 top-0 h-1 rounded-t-[24px] opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-gradient-to-r from-transparent via-[#3b82f6] to-transparent"
       />
 
       {/* Top Section: Category Badge + Title + Description + Capabilities */}
       <div>
-        {/* Category Pill */}
+        {/* Category Pill in Navy Blue & Silver */}
         <div className="mb-4">
-          <span className={`inline-flex items-center px-3 py-1 rounded-full text-[11px] font-bold tracking-[0.14em] uppercase border ${service.badgeColor}`}>
+          <span className="inline-flex items-center px-3 py-1 rounded-full text-[11px] font-mono font-bold tracking-[0.16em] uppercase border border-[#2563eb]/30 bg-[#131b2e] text-[#3b82f6]">
             {service.category}
           </span>
         </div>
 
         {/* Main Title */}
-        <h3 className="text-xl sm:text-[22px] font-bold tracking-tight text-slate-950 mb-3 group-hover:text-black transition-colors">
+        <h3 className="text-xl sm:text-[22px] font-bold tracking-tight text-white mb-3 group-hover:text-white transition-colors">
           {service.title}
         </h3>
 
-        {/* Description */}
-        <p className="text-sm sm:text-[14.5px] text-slate-600 leading-relaxed font-normal mb-6">
+        {/* Description in Cool Grey */}
+        <p className="text-sm sm:text-[14.5px] text-[#89919D] leading-relaxed font-normal mb-6">
           {service.description}
         </p>
 
@@ -41,7 +38,7 @@ export default function ServiceCard({ service, index = 0 }) {
           {service.capabilities.map((cap, cIdx) => (
             <span
               key={cIdx}
-              className="inline-flex items-center text-[11.5px] sm:text-[12px] font-medium text-slate-600 bg-slate-50 border border-slate-200/70 px-2.5 py-1 rounded-lg group-hover:bg-slate-100 group-hover:text-slate-800 transition-colors"
+              className="inline-flex items-center text-[11.5px] sm:text-[12px] font-medium text-[#C8CDD4] bg-[#111827] border border-[rgba(200,205,212,0.12)] px-2.5 py-1 rounded-lg group-hover:border-[#3b82f6]/30 group-hover:text-white transition-colors"
             >
               {cap}
             </span>
@@ -49,31 +46,31 @@ export default function ServiceCard({ service, index = 0 }) {
         </div>
       </div>
 
-      {/* Bottom Row: Colorful Logo + Service Title + Circular Arrow Button (Matches Screenshot) */}
-      <div className="pt-5 border-t border-slate-100 flex items-center justify-between gap-4 mt-auto">
+      {/* Bottom Row: Logo + Service Title + Circular Arrow Button */}
+      <div className="pt-5 border-t border-[rgba(200,205,212,0.1)] flex items-center justify-between gap-4 mt-auto">
         <Link
           href={service.href}
           className="inline-flex items-center gap-3 text-base sm:text-[16.5px] font-bold tracking-tight transition-colors group/link"
         >
-          {/* Colorful Logo */}
+          {/* Logo */}
           <div className="w-8 h-8 flex items-center justify-center transition-transform duration-300 group-hover/link:scale-110">
             <ServiceIcon type={service.iconType} className="w-6 h-6" />
           </div>
           {/* Service Title */}
-          <span className={service.textColor}>
+          <span className="text-white group-hover/link:text-[#3b82f6] transition-colors">
             {service.shortTitle}
           </span>
         </Link>
 
-        {/* Circular Arrow Button */}
+        {/* Circular Arrow Button with Royal Blue Hover */}
         <Link
           href={service.href}
           aria-label={`Explore ${service.title}`}
-          className="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white border border-slate-200 flex items-center justify-center text-slate-800 shadow-xs group-hover:bg-[#090d16] group-hover:border-[#090d16] group-hover:text-white group-hover:shadow-md transition-all duration-300 shrink-0"
+          className="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-[#161a22] border border-[rgba(200,205,212,0.18)] flex items-center justify-center text-[#C8CDD4] shadow-xs group-hover:bg-[#3b82f6] group-hover:text-white group-hover:shadow-[0_0_15px_rgba(59,130,246,0.35)] transition-all duration-300 shrink-0 font-bold"
         >
           <ArrowRight 
             className="w-4 h-4 transition-transform duration-300 ease-out group-hover:translate-x-[3px]" 
-            strokeWidth={2.2} 
+            strokeWidth={2.5} 
           />
         </Link>
       </div>

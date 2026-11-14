@@ -1,58 +1,29 @@
 import TechnologyPageContent from '../../../components/services/TechnologyPageContent';
-import { NextJsLogo } from '../../../components/ui/TechLogos';
 
 export const metadata = {
-  title: 'Next.js Web & App Router Engineering | Emperor Smart Solutions',
-  description: 'Enterprise Next.js 14/15 App Router solutions, Server Components, SSR/SSG rendering, and Vercel cloud deployments.',
+  title: 'Next.js React Framework Development | Emperor Smart Solutions',
+  description: 'Serverless Next.js App Router applications, Server Components, SSR/SSG rendering, and Vercel edge deployment.',
 };
 
 const NEXTJS_SERVICES = [
   {
     icon: 'Zap',
-    title: 'Next.js App Router Architecture',
-    subtitle: 'Server Components & Streaming',
-    description: 'Build enterprise web platforms using Next.js App Router, React Server Components (RSC), and selective hydration.'
+    title: 'Next.js App Router Applications',
+    subtitle: 'React Server Components',
+    description: 'Build fast web applications using Next.js 14+ App Router, Server Components, and streaming SSR.'
   },
   {
-    icon: 'Server',
-    title: 'Server-Side Rendering (SSR) & Edge API',
-    subtitle: 'Ultra-Fast Page Loads',
-    description: 'Optimize page load performance with dynamic SSR, Incremental Static Regeneration (ISR), and Edge Middleware.'
-  },
-  {
-    icon: 'Code2',
-    title: 'Full-Stack Next.js Applications',
-    subtitle: 'Server Actions & Database Access',
-    description: 'Develop full-stack web solutions utilizing Next.js Server Actions, Prisma ORM, and PostgreSQL/MongoDB databases.'
-  },
-  {
-    icon: 'Layers',
-    title: 'Headless CMS & Commerce Integration',
-    subtitle: 'Sanity, Strapi & Shopify',
-    description: 'Connect Next.js frontends to headless CMS platforms for lightning-fast digital storefronts and publishing platforms.'
-  },
-  {
-    icon: 'ShieldCheck',
-    title: 'NextAuth & Enterprise SSO Security',
-    subtitle: 'Secure Identity Management',
-    description: 'Implement secure OAuth2, Auth0, Clerk, and NextAuth.js authentication with role-based access control.'
-  },
-  {
-    icon: 'Cpu',
-    title: 'Vercel & Multi-Cloud Infrastructure',
-    subtitle: 'CI/CD Deployment Pipelines',
-    description: 'Set up zero-downtime deployment workflows on Vercel, AWS Amplify, or Docker Kubernetes clusters.'
+    icon: 'Globe',
+    title: 'SEO & Performance Optimization',
+    subtitle: 'Global Edge & CDN Deployment',
+    description: 'Achieve 100/100 Lighthouse scores with automatic static optimization, image webp conversion, and edge caching.'
   }
 ];
 
 const NEXTJS_FAQS = [
   {
-    question: 'Why choose Next.js for enterprise web development?',
-    answer: 'Next.js combines React Server Components, automatic code splitting, built-in image optimization, and server-side rendering for top-tier SEO and speed.'
-  },
-  {
-    question: 'What is the advantage of Next.js App Router over Pages Router?',
-    answer: 'App Router leverages React Server Components, reducing JavaScript bundle size sent to the client while improving initial page load times and data fetching efficiency.'
+    question: 'Why choose Next.js for production web applications?',
+    answer: 'Next.js combines server-side rendering (SSR), static site generation (SSG), and API routes into a unified React production framework.'
   }
 ];
 
@@ -60,11 +31,12 @@ export default function NextJsPage() {
   return (
     <TechnologyPageContent 
       techName="Next.js"
-      badgeText="NEXT.JS FULL-STACK SERVICES"
-      LogoComponent={NextJsLogo}
-      heroTitleSpan1="High-Performance "
-      heroTitleSpan2="Next.js Web Applications"
-      heroDescription="Architect modern Next.js App Router platforms, server-rendered web portals, and full-stack solutions optimized for Core Web Vitals."
+      badgeText="NEXT.JS REACT SERVICES"
+      LogoComponent="NextJsLogo"
+      bgImage="/images/nextjs_hero.jpg"
+      heroTitleSpan1="Lightning-Fast "
+      heroTitleSpan2="Next.js Applications"
+      heroDescription="Engineer production-grade Next.js web portals with App Router architecture, Server Components, streaming SSR, and edge middleware."
       services={NEXTJS_SERVICES}
       faqs={NEXTJS_FAQS}
     />

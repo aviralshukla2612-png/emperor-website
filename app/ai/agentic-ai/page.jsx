@@ -1,4 +1,5 @@
-import AISolutionsContent from '../../../components/services/AISolutionsContent';
+import ServicePageTemplate from '../../../components/services/ServicePageTemplate';
+import { agenticAiConfig } from '../../../data/servicePagesData';
 
 export const metadata = {
   title: 'Agentic AI & Autonomous Agent Workflows | Emperor Smart Solutions',
@@ -6,5 +7,5 @@ export const metadata = {
 };
 
 export default function AgenticAIPage() {
-  return <AISolutionsContent />;
+  return <ServicePageTemplate config={agenticAiConfig} />;
 }

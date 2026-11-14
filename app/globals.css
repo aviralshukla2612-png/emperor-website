@@ -1,4 +1,7 @@
 @import "tailwindcss";
+@source "../app";
+@source "../components";
+@source "../data";
 
 *,
 *::before,
@@ -14,68 +17,438 @@ html {
 body {
   margin: 0;
   padding: 0;
-  color: #0f172a;
-  background-color: #fcfdfe;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  color: #f1f5f9;
+  background-color: #090A0D;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Inter", "Helvetica Neue", Arial, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
 }
 
 /* ===================================================
-   ENHANCED FLOWING SILVER & OBSIDIAN CTA BUTTON
+   EMPEROR CINEMATIC PALETTE and DESIGN TOKENS
+   - Near-black canvas: #090A0D
+   - Deep charcoal surface: #111318
+   - Metallic silver accent: #C8CDD4
+   - Cool gray secondary: #89919D
+   - Pure white text: #FFFFFF
+   - Off-white surface: #F7F8FA
    =================================================== */
 
-.emperor-master-cta {
-  background: linear-gradient(180deg, #182030 0%, #080c14 100%);
-  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.45), inset 0 1px 1px rgba(255, 255, 255, 0.25);
+:root {
+  --color-canvas: #090A0D;
+  --color-surface: #111318;
+  --color-surface-elevated: #161a22;
+  --color-silver: #C8CDD4;
+  --color-silver-light: #E2E6EB;
+  --color-gray: #89919D;
+  --color-border-silver: rgba(200, 205, 212, 0.12);
+  --color-border-hover: rgba(200, 205, 212, 0.35);
+}
+
+/* Custom Scrollbar in Metallic Silver and Near-Black Palette */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #090A0D;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #262c38;
+  border-radius: 9999px;
+  border: 1px solid rgba(200, 205, 212, 0.15);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #C8CDD4;
+}
+
+/* Navbar Mega-Menu Smooth Reveal */
+@keyframes dropdownFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.dropdown-fade-in {
+  animation: dropdownFadeIn 0.18s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  will-change: opacity, transform;
+}
+
+/* Metallic Silver and Pure White Text Gradients */
+.text-gradient-silver {
+  background: linear-gradient(180deg, #FFFFFF 0%, #C8CDD4 60%, #89919D 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.text-gradient-unified {
+  background: linear-gradient(135deg, #FFFFFF 0%, #E2E6EB 40%, #C8CDD4 70%, #9ca3af 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Cinematic Monospace Eyebrow Badge */
+.eyebrow-unified {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #C8CDD4;
+}
+
+/* Atmospheric Metallic Sphere and Orb Styles */
+@keyframes metallicDrift {
+  0% {
+    transform: translate(0px, 0px) scale(1);
+  }
+  50% {
+    transform: translate(-15px, -10px) scale(1.02);
+  }
+  100% {
+    transform: translate(0px, 0px) scale(1);
+  }
+}
+
+@keyframes lightSweep {
+  0% {
+    opacity: 0.4;
+    transform: rotate(0deg);
+  }
+  50% {
+    opacity: 0.7;
+    transform: rotate(180deg);
+  }
+  100% {
+    opacity: 0.4;
+    transform: rotate(360deg);
+  }
+}
+
+.animate-metallic-drift {
+  animation: metallicDrift 16s ease-in-out infinite;
+}
+
+@keyframes beamFlow {
+  0% {
+    transform: translateX(-100%);
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.7;
+  }
+  75% {
+    opacity: 0.7;
+  }
+  100% {
+    transform: translateX(250%);
+    opacity: 0;
+  }
+}
+
+@keyframes beamFlowReverse {
+  0% {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.6;
+  }
+  75% {
+    opacity: 0.6;
+  }
+  100% {
+    transform: translateX(-250%);
+    opacity: 0;
+  }
+}
+
+.animate-beam-flow {
+  animation: beamFlow 10s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.animate-beam-flow-reverse {
+  animation: beamFlowReverse 12s cubic-bezier(0.4, 0, 0.2, 1) infinite 3s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-metallic-drift,
+  .animate-beam-flow,
+  .animate-beam-flow-reverse {
+    animation: none;
+  }
+}
+
+/* ===================================================
+   UNIFIED SIGNATURE BUTTON WITH TRAILING ARROW
+   =================================================== */
+
+.btn-unified {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  font-weight: 700;
+  transition: all 300ms cubic-bezier(0.16, 1, 0.3, 1);
+  overflow: hidden;
+  text-decoration: none;
+}
+
+/* 1. Metallic Silver Fill Variant */
+.btn-unified-gradient {
+  background: linear-gradient(135deg, #FFFFFF 0%, #E2E6EB 40%, #C8CDD4 100%);
+  color: #090A0D;
+  box-shadow: 0 4px 20px rgba(200, 205, 212, 0.25);
+  font-weight: 700;
+}
+
+.btn-unified-gradient:hover {
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 8px 30px rgba(200, 205, 212, 0.4), 0 0 20px rgba(255, 255, 255, 0.3);
+}
+
+/* 2. Gradient Border Outline Variant (Near-Black with Silver Rim) */
+.btn-unified-outline {
+  background: #111318;
+  color: #FFFFFF;
+  position: relative;
+  border: 1px solid rgba(200, 205, 212, 0.25);
   transition: all 300ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
+.btn-unified-outline:hover {
+  transform: translateY(-2px) scale(1.02);
+  border-color: #C8CDD4;
+  box-shadow: 0 0 25px rgba(200, 205, 212, 0.25);
+  color: #FFFFFF;
+}
+
+/* Expanding Trailing Arrow Micro-Interaction */
+.arrow-trail-wrapper {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  margin-left: 8px;
+}
+
+.arrow-trail-line {
+  display: block;
+  width: 0px;
+  height: 1.5px;
+  background-color: currentColor;
+  margin-right: -4px;
+  transition: width 250ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-unified:hover .arrow-trail-line {
+  width: 14px;
+}
+
+/* Cinematic Panel Surface */
+.glass-panel-unified {
+  background: rgba(17, 19, 24, 0.85);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(200, 205, 212, 0.12);
+  box-shadow: 0 20px 50px -10px rgba(0, 0, 0, 0.8);
+  transition: all 300ms ease;
+}
+
+.glass-panel-unified:hover {
+  border-color: rgba(200, 205, 212, 0.35);
+  box-shadow: 0 25px 60px -10px rgba(0, 0, 0, 0.9), 0 0 25px rgba(200, 205, 212, 0.1);
+  transform: translateY(-2px);
+}
+
+/* Background Subtle Dot / Grid Matrix */
+.unified-bg-matrix {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* Ambient Radial Glows (Silver and Champagne) */
+.unified-silver-glow {
+  background: radial-gradient(circle, rgba(200, 205, 212, 0.12) 0%, transparent 70%);
+}
+
+.unified-champagne-glow {
+  background: radial-gradient(circle, rgba(240, 235, 225, 0.05) 0%, transparent 70%);
+}
+
+/* 3D Metallic Sphere and Contours */
+.metallic-sphere-surface {
+  background: radial-gradient(circle at 35% 30%, #FFFFFF 0%, #E2E6EB 16%, #C8CDD4 32%, #5b6270 58%, #1c2028 82%, #090A0D 100%);
+  box-shadow: 
+    inset 12px 12px 40px rgba(255, 255, 255, 0.45),
+    inset -25px -25px 70px rgba(0, 0, 0, 0.95),
+    0 40px 100px rgba(0, 0, 0, 0.95),
+    0 0 60px rgba(200, 205, 212, 0.12);
+}
+
+/* Master CTA - Metallic Silver Gradient */
+.emperor-master-cta {
+  background: linear-gradient(135deg, #FFFFFF 0%, #E2E6EB 40%, #C8CDD4 100%) !important;
+  color: #090A0D !important;
+  box-shadow: 0 4px 20px rgba(200, 205, 212, 0.25) !important;
+  font-weight: 700 !important;
+}
+
 .emperor-master-cta:hover {
-  transform: translateY(-2.5px) scale(1.02);
-  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.65), 0 0 28px rgba(203, 213, 225, 0.35), inset 0 1px 2px rgba(255, 255, 255, 0.5);
+  box-shadow: 0 8px 30px rgba(200, 205, 212, 0.4), 0 0 20px rgba(255, 255, 255, 0.3) !important;
+  transform: translateY(-2px);
 }
 
-.emperor-master-gradient {
-  background: radial-gradient(
-    ellipse at 50% 0%,
-    rgba(255, 255, 255, 0.32) 0%,
-    rgba(203, 213, 225, 0.22) 40%,
-    rgba(71, 85, 105, 0.15) 75%,
-    transparent 100%
-  );
-  opacity: 0.15;
-  transition: opacity 300ms ease;
-}
-
-.emperor-master-cta:hover .emperor-master-gradient {
-  opacity: 1;
-}
-
-.emperor-master-light-sweep {
-  background: linear-gradient(
-    105deg,
-    transparent 15%,
-    rgba(255, 255, 255, 0.15) 40%,
-    rgba(255, 255, 255, 0.55) 50%,
-    rgba(203, 213, 225, 0.25) 58%,
-    transparent 75%
-  );
-  transform: translateX(-130%);
-  opacity: 0;
-  transition: opacity 250ms ease;
-}
-
-.emperor-master-cta:hover .emperor-master-light-sweep {
-  opacity: 1;
-  animation: emperorHoverSweep 1.8s ease-in-out infinite;
-}
-
-@keyframes emperorHoverSweep {
+/* ========================================================
+   INFINITE SEAMLESS MARQUEE FOR CLIENT LOGOS
+   ======================================================== */
+@keyframes clientMarquee {
   0% {
-    transform: translateX(-130%);
+    transform: translateX(0);
   }
   100% {
-    transform: translateX(130%);
+    transform: translateX(-50%);
   }
+}
+
+.animate-client-marquee {
+  display: flex !important;
+  width: max-content !important;
+  animation: clientMarquee 38s linear infinite !important;
+  will-change: transform;
+}
+
+.animate-client-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* ========================================================
+   INFINITE SEAMLESS MARQUEE FOR TESTIMONIAL CARDS
+   ======================================================== */
+@keyframes testimonialMarquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-testimonial-marquee {
+  display: flex !important;
+  width: max-content !important;
+  animation: testimonialMarquee 48s linear infinite !important;
+  will-change: transform;
+}
+
+.animate-testimonial-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* ========================================================
+   GENTLE FLOATING ANIMATION FOR TIMELINE CARDS
+   ======================================================== */
+@keyframes floatSlowLeft {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-7px) rotate(-0.4deg);
+  }
+}
+
+@keyframes floatSlowRight {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-7px) rotate(0.4deg);
+  }
+}
+
+.animate-float-left {
+  animation: floatSlowLeft 5.5s ease-in-out infinite;
+}
+
+.animate-float-right {
+  animation: floatSlowRight 6.5s ease-in-out infinite;
+}
+
+/* ========================================================
+   INFINITE SMOOTH SCROLL MARQUEE FOR INDUSTRIES CARDS
+   ======================================================== */
+@keyframes industriesMarquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-industries-marquee {
+  display: flex !important;
+  width: max-content !important;
+  animation: industriesMarquee 45s linear infinite !important;
+  will-change: transform;
+}
+
+.animate-industries-marquee:hover,
+.animate-industries-marquee:hover * {
+  animation-play-state: paused !important;
+}
+
+@keyframes cultureMarquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-culture-marquee {
+  display: flex !important;
+  width: max-content !important;
+  animation: cultureMarquee 42s linear infinite !important;
+  will-change: transform;
+}
+
+.animate-culture-marquee:hover,
+.animate-culture-marquee:hover * {
+  animation-play-state: paused !important;
+}
+
+/* ========================================================
+   INFINITE CONTINUOUS AUTO-SCROLL LOOP FOR ACCREDITATION LOGOS
+   ======================================================== */
+@keyframes logoLoop {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-logo-loop {
+  display: flex !important;
+  width: max-content !important;
+  animation: logoLoop 22s linear infinite !important;
+  will-change: transform;
+}
+
+.animate-logo-loop:hover {
+  animation-play-state: paused !important;
 }

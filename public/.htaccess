@@ -1,0 +1,22 @@
+  RewriteEngine On
+  RewriteBase /
+
+  # Prevent raw Next.js flight data index.txt from opening in portfolio
+  RewriteRule ^portfolio/index\.txt$ /portfolio/ [R=301,L]
+
+  # Serve existing files and directories directly
+  RewriteCond %{REQUEST_FILENAME} -f [OR]
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^ - [L]
+
+  # Check if a directory with index.html exists
+  RewriteCond %{DOCUMENT_ROOT}/$1/index.html -f
+  RewriteRule ^(.*)/?$ $1/index.html [L]
+
+  # Check if a .html file exists
+  RewriteCond %{DOCUMENT_ROOT}/$1.html -f
+  RewriteRule ^(.*)$ $1.html [L]
+
+  # Fallback to 404.html if not found
+  ErrorDocument 404 /404.html
+</IfModule>

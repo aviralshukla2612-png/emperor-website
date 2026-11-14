@@ -1,10 +1,8 @@
-import RetailContent from '../../components/services/RetailContent';
+import IndustriesEcommercePage, { metadata as ecommerceMetadata } from '../industries/ecommerce/page';
 
-export const metadata = {
-  title: 'Custom Retail Software Development Company | Emperor Smart Solutions',
-  description: 'Emperor Smart Solutions builds custom retail software for omnichannel and brick-and-mortar retailers, covering POS, inventory management, and AI-powered retail solutions.',
-};
+export const metadata = ecommerceMetadata;
 
 export default function RetailPage() {
-  return <RetailContent />;
+  return <IndustriesEcommercePage />;
 }
+

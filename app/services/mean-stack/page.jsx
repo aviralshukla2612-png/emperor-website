@@ -1,4 +1,5 @@
-import CustomSoftwareContent from '../../../components/services/CustomSoftwareContent';
+import ServicePageTemplate from '../../../components/services/ServicePageTemplate';
+import { meanStackConfig } from '../../../data/servicePagesData';
 
 export const metadata = {
   title: 'MEAN Stack Development (MongoDB, Express, Angular, Node) | Emperor Smart Solutions',
@@ -6,5 +7,5 @@ export const metadata = {
 };
 
 export default function MeanStackPage() {
-  return <CustomSoftwareContent />;
+  return <ServicePageTemplate config={meanStackConfig} />;
 }

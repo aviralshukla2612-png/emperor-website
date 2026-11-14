@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Emperor Smart Solutions - Complete Company Profile & Knowledge Base</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap');
+
+    :root {
+      --primary: #090d14;
+      --secondary: #1e293b;
+      --accent: #059669;
+      --accent-light: #ecfdf5;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+      --card-bg: #f8fafc;
+      --highlight: #2563eb;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: var(--text);
+      background-color: #ffffff;
+      line-height: 1.55;
+      font-size: 13.5px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .document-container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 40px 48px;
+    }
+
+    @media print {
+      body {
+        background-color: #ffffff;
+        font-size: 12.5px;
+      }
+      .document-container {
+        max-width: 100%;
+        padding: 20px 24px;
+      }
+      .page-break {
+        page-break-before: always;
+      }
+      .avoid-break {
+        page-break-inside: avoid;
+      }
+      @page {
+        margin: 1.5cm;
+        size: A4 portrait;
+      }
+    }
+
+    /* HEADER & BRANDING */
+    .header-banner {
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 24px;
+      margin-bottom: 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+    }
+
+    .brand-title {
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--primary);
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-tagline {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-top: 4px;
+    }
+
+    .badge-pill {
+      display: inline-block;
+      padding: 4px 10px;
+      font-size: 10.5px;
+      font-weight: 700;
+      border-radius: 999px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      background: #f1f5f9;
+      color: #334155;
+      border: 1px solid #cbd5e1;
+    }
+
+    .badge-emerald {
+      background: var(--accent-light);
+      color: #065f46;
+      border-color: #a7f3d0;
+    }
+
+    .badge-blue {
+      background: #eff6ff;
+      color: #1e40af;
+      border-color: #bfdbfe;
+    }
+
+    /* SECTIONS */
+    .section-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--primary);
+      margin-top: 28px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border-bottom: 1.5px solid var(--border);
+      padding-bottom: 6px;
+    }
+
+    .section-title span.number {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      background: #0f172a;
+      color: #ffffff;
+      padding: 2px 7px;
+      border-radius: 4px;
+    }
+
+    /* SUMMARY CARDS */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin: 18px 0;
+    }
+
+    .stat-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      text-align: center;
+    }
+
+    .stat-num {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .stat-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-top: 2px;
+    }
+
+    /* TABLES */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0;
+      font-size: 12.5px;
+    }
+
+    th {
+      background: #f1f5f9;
+      color: #0f172a;
+      font-weight: 700;
+      text-align: left;
+      padding: 9px 12px;
+      border: 1px solid var(--border);
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    td {
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    tr:nth-child(even) td {
+      background: #fafafa;
+    }
+
+    /* SERVICE CARDS */
+    .service-block {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+    }
+
+    .service-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+
+    .service-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .service-desc {
+      font-size: 12.5px;
+      color: #334155;
+      margin-bottom: 8px;
+    }
+
+    .tag-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tag {
+      font-size: 11px;
+      font-weight: 600;
+      background: #f1f5f9;
+      color: #334155;
+      padding: 2px 7px;
+      border-radius: 4px;
+      border: 1px solid #e2e8f0;
+    }
+
+    /* QA BOXES */
+    .qa-box {
+      background: #f8fafc;
+      border-left: 3.5px solid #0f172a;
+      border-radius: 4px;
+      padding: 10px 14px;
+      margin-bottom: 10px;
+    }
+
+    .qa-question {
+      font-weight: 700;
+      font-size: 13px;
+      color: #0f172a;
+      margin-bottom: 4px;
+    }
+
+    .qa-answer {
+      font-size: 12px;
+      color: #334155;
+    }
+
+    .quote-box {
+      background: #f8fafc;
+      border-left: 3px solid var(--accent);
+      padding: 10px 14px;
+      border-radius: 4px;
+      margin-bottom: 8px;
+      font-style: italic;
+      font-size: 12px;
+      color: #1e293b;
+    }
+
+    .quote-author {
+      font-style: normal;
+      font-weight: 700;
+      color: #0f172a;
+      font-size: 11.5px;
+      margin-top: 4px;
+    }
+
+    .footer-note {
+      margin-top: 36px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+
+<div class="document-container">
+
+  <!-- HEADER -->
+  <div class="header-banner">
+    <div>
+      <div class="brand-title">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="#090d14"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+        Emperor Smart Solutions
+      </div>
+      <div class="brand-tagline">You imagine it, We engineer it.</div>
+      <div style="margin-top: 6px; font-size: 12px; color: #64748b; font-weight: 500;">
+        Digital Engineering · Enterprise AI · Cloud · Product Development
+      </div>
+    </div>
+    <div style="text-align: right;">
+      <span class="badge-pill badge-emerald">ISO 27001 & ISO 9001 Certified</span>
+      <div style="font-size: 11px; color: #64748b; margin-top: 6px;">
+        Headquarters: Ahmedabad, Gujarat, India<br>
+        24-Hour SLA · 100% NDA Protection
+      </div>
+    </div>
+  </div>
+
+  <!-- STATS -->
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-num">50+</div>
+      <div class="stat-label">Projects Delivered</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">30+</div>
+      <div class="stat-label">Happy Clients</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">20+</div>
+      <div class="stat-label">Core Technologies</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">10+</div>
+      <div class="stat-label">Industry Sectors</div>
+    </div>
+  </div>
+
+  <!-- SECTION 1: COMPANY CONTACT & EXECUTIVE PROFILE -->
+  <div class="avoid-break">
+    <div class="section-title">
+      <span class="number">01</span> Company Identity & Contact Information
+    </div>
+    <table>
+      <tr>
+        <th style="width: 25%;">Property</th>
+        <th>Official Details</th>
+      </tr>
+      <tr>
+        <td><strong>Registered Office</strong></td>
+        <td><strong>202, Shitiratna Complex, Panchvati, Navrangpura, Ahmedabad - 380009, Gujarat, India</strong></td>
+      </tr>
+      <tr>
+        <td><strong>Primary Phone & WhatsApp</strong></td>
+        <td><strong>+91 63591 20081</strong> (Direct WhatsApp support enabled)</td>
+      </tr>
+      <tr>
+        <td><strong>Primary Inquiries Email</strong></td>
+        <td><strong>emperorsmartsolutions@gmail.com</strong></td>
+      </tr>
+      <tr>
+        <td><strong>Direct Department Emails</strong></td>
+        <td>
+          • General: <code>contact@emperorsmartsolutions.com</code><br>
+          • Sales & New Projects: <code>sales@emperorsmartsolutions.com</code><br>
+          • Careers & Recruitment: <code>careers@emperorsmartsolutions.com</code>
+        </td>
+      </tr>
+      <tr>
+        <td><strong>Business Hours</strong></td>
+        <td>Monday to Saturday: 10:00 AM – 7:00 PM IST (Sunday: Closed)</td>
+      </tr>
+      <tr>
+        <td><strong>Global Client Reach</strong></td>
+        <td>United States, United Kingdom, Europe, UAE (Dubai), Canada, Australia, India</td>
+      </tr>
+      <tr>
+        <td><strong>Engagement Commitments</strong></td>
+        <td>100% Bilateral NDA Protection · 24h Response SLA · Transparent Agile Burndown</td>
+      </tr>
+    </table>
+  </div>
+
+  <!-- SECTION 2: CORE SERVICE DOMAINS -->
+  <div class="avoid-break">
+    <div class="section-title">
+      <span class="number">02</span> Core Engineering Services
+    </div>
+
+    <!-- Category 1 -->
+    <div class="service-block">
+      <div class="service-header">
+        <span class="service-title">1. Custom Software & Web Engineering</span>
+        <span class="badge-pill badge-blue">Full-Stack & Mobile</span>
+      </div>
+      <div class="service-desc">
+        End-to-end full-stack software development, modern web applications, scalable SaaS architectures, and high-performance cross-platform mobile apps.
+      </div>
+      <div style="font-size: 12px; color: #334155; margin-bottom: 6px;">
+        • <strong>Full-Stack Web & SaaS:</strong> Multi-tenant SaaS, Next.js, React, Node.js, high-concurrency backends, Stripe/LemonSqueezy subscriptions.<br>
+        • <strong>Mobile App Development:</strong> Flutter, React Native, Swift (iOS), Kotlin (Android), biometric security, offline sync.<br>
+        • <strong>Enterprise Platforms:</strong> Internal workflow automation, role-based access control (RBAC), legacy system modernization.<br>
+        • <strong>API & Microservices:</strong> High-throughput REST, GraphQL, and gRPC services, API Gateways, event-driven messaging.
+      </div>
+      <div class="tag-container">
+        <span class="tag">Next.js</span>
+        <span class="tag">React</span>
+        <span class="tag">Node.js</span>
+        <span class="tag">Flutter</span>
+        <span class="tag">React Native</span>
+        <span class="tag">TypeScript</span>
+        <span class="tag">Microservices</span>
+      </div>
+    </div>
+
+    <!-- Category 2 -->
+    <div class="service-block">
+      <div class="service-header">
+        <span class="service-title">2. Artificial Intelligence & Machine Learning</span>
+        <span class="badge-pill badge-emerald">AI & Cognitive</span>
+      </div>
+      <div class="service-desc">
+        Production-grade AI solutions, enterprise RAG knowledge bases, autonomous agents, and custom machine learning pipelines.
+      </div>
+      <div style="font-size: 12px; color: #334155; margin-bottom: 6px;">
+        • <strong>RAG As A Service & Knowledge AI:</strong> Connect internal PDFs, SQL DBs, and ERP documents to LLMs for hallucination-free AI answers with verified source citations.<br>
+        • <strong>Generative AI & LLM Fine-Tuning:</strong> Custom fine-tuning of Llama 3, Mistral, GPT-4o, Claude 3.5 with safety guardrails.<br>
+        • <strong>Autonomous AI Agents:</strong> Multi-agent swarms with LangChain & LlamaIndex that plan, execute tool calling, and trigger live APIs.<br>
+        • <strong>Vibe Coding & Rapid Prototyping:</strong> High-speed AI-assisted development utilizing Cursor AI, Lovable, Claude Code, and Gemini.
+      </div>
+      <div class="tag-container">
+        <span class="tag">RAG As A Service</span>
+        <span class="tag">Qdrant Vector DB</span>
+        <span class="tag">GPT-4o / Claude 3.5</span>
+        <span class="tag">LangChain</span>
+        <span class="tag">Autonomous Agents</span>
+        <span class="tag">Cursor AI</span>
+      </div>
+    </div>
+
+    <!-- Category 3 -->
+    <div class="service-block">
+      <div class="service-header">
+        <span class="service-title">3. Cloud & DevOps Infrastructure</span>
+        <span class="badge-pill">Cloud & SRE</span>
+      </div>
+      <div class="service-desc">
+        Resilient multi-cloud engineering, Kubernetes container orchestration, automated CI/CD pipelines, and 99.99% uptime architecture.
+      </div>
+      <div style="font-size: 12px; color: #334155; margin-bottom: 6px;">
+        • <strong>Multi-Cloud Ops:</strong> Scalable cloud infrastructure across AWS, Azure, and Google Cloud with Terraform IaC.<br>
+        • <strong>Kubernetes Orchestration:</strong> AWS EKS, Azure AKS, Google GKE with zero-downtime blue/green rollouts.<br>
+        • <strong>CI/CD & DevSecOps:</strong> GitHub Actions, GitLab CI, automated vulnerability scanners, and automated release gates.<br>
+        • <strong>High-Performance DBs:</strong> PostgreSQL, MySQL, Redis clustering, read replicas, automated backups, and sharding.
+      </div>
+      <div class="tag-container">
+        <span class="tag">AWS</span>
+        <span class="tag">Azure</span>
+        <span class="tag">GCP</span>
+        <span class="tag">Docker</span>
+        <span class="tag">Kubernetes</span>
+        <span class="tag">Terraform</span>
+        <span class="tag">CI/CD</span>
+      </div>
+    </div>
+
+    <!-- Category 4 -->
+    <div class="service-block">
+      <div class="service-header">
+        <span class="service-title">4. Cybersecurity & IT Governance</span>
+        <span class="badge-pill">Security</span>
+      </div>
+      <div class="service-desc">
+        Enterprise-grade threat protection, zero-trust network architectures, vulnerability penetration testing, and compliance hardening.
+      </div>
+      <div style="font-size: 12px; color: #334155; margin-bottom: 6px;">
+        • <strong>Zero-Trust & IAM:</strong> SSO, Multi-Factor Authentication (MFA), and Least-Privilege Role-Based Access Control.<br>
+        • <strong>Penetration Testing:</strong> Proactive ethical hacking, web & mobile app audits, API vulnerability assessments.<br>
+        • <strong>Compliance Hardening:</strong> SOC 2 Type II, ISO 27001, HIPAA, and GDPR readiness with encryption and SIEM logging.<br>
+        • <strong>Threat Detection & WAF:</strong> 24/7 telemetry monitoring, Cloudflare / AWS WAF rule sets, and automated DDoS mitigation.
+      </div>
+    </div>
+
+    <!-- Category 5 -->
+    <div class="service-block">
+      <div class="service-header">
+        <span class="service-title">5. Data Engineering & Business Intelligence</span>
+        <span class="badge-pill">Analytics</span>
+      </div>
+      <div class="service-desc">
+        Consolidated enterprise data platforms, real-time ETL streaming pipelines, and executive BI analytics dashboards.
+      </div>
+      <div style="font-size: 12px; color: #334155; margin-bottom: 6px;">
+        • <strong>Warehousing:</strong> Snowflake, Google BigQuery, and Databricks data lakehouses with schema migration.<br>
+        • <strong>Real-Time ETL:</strong> Apache Kafka, Apache Spark, and Airflow workflow orchestration handling high throughput.<br>
+        • <strong>Executive BI:</strong> Interactive PowerBI, Tableau, and embedded React analytics dashboards with automated exports.<br>
+        • <strong>Predictive Analytics:</strong> Demand forecasting, customer churn prediction, and algorithmic telemetry.
+      </div>
+    </div>
+
+    <!-- Category 6 -->
+    <div class="service-block">
+      <div class="service-header">
+        <span class="service-title">6. IT Consulting, ERP, FinTech & Enterprise Systems</span>
+        <span class="badge-pill">Consulting</span>
+      </div>
+      <div class="service-desc">
+        Strategic IT modernization, ERP & CRM implementations, algorithmic trading execution, and dedicated managed IT support.
+      </div>
+      <div style="font-size: 12px; color: #334155; margin-bottom: 6px;">
+        • <strong>ERP Implementation:</strong> Odoo custom modules, Frappe/ERPNext, and SAP integrations for supply chain & payroll.<br>
+        • <strong>Salesforce & Custom CRM:</strong> Apex automation, lead pipelines, and tailored client dashboards.<br>
+        • <strong>Algo Trading & FinTech:</strong> Ultra-low latency execution engines, broker APIs (Zerodha, Angel One), market feeds, backtesting.<br>
+        • <strong>Multi-Level Marketing (MLM):</strong> Binary, matrix, and unilevel systems with genealogy trees and e-wallet payouts.<br>
+        • <strong>Enterprise Mobility:</strong> Mobile device governance, Data Loss Prevention (DLP), and BYOD architectures.
+      </div>
+    </div>
+  </div>
+
+  <div class="page-break"></div>
+
+  <!-- SECTION 3: HIRE DEDICATED DEVELOPERS -->
+  <div class="avoid-break">
+    <div class="section-title">
+      <span class="number">03</span> Hire Dedicated Developers Models
+    </div>
+    <p style="font-size: 12.5px; color: #334155; margin-bottom: 12px;">
+      Emperor Smart Solutions provides flexible hiring models (Dedicated Pods, Hourly T&M, or Fixed-Price Milestones) with pre-vetted senior software engineers:
+    </p>
+    <table>
+      <tr>
+        <th style="width: 30%;">Developer Domain</th>
+        <th>Specialized Skillsets & Technologies</th>
+      </tr>
+      <tr>
+        <td><strong>Trending AI Developers</strong></td>
+        <td>Cursor AI Developers, Lovable Developers, Claude Code Developers, Gemini AI Developers, Vibe Coding Specialists, LangChain/RAG Engineers.</td>
+      </tr>
+      <tr>
+        <td><strong>Frontend & Full-Stack</strong></td>
+        <td>Next.js Developers, ReactJS Developers, Vue.js Developers, Angular Developers, MERN / MEAN Stack Engineers.</td>
+      </tr>
+      <tr>
+        <td><strong>Backend & APIs</strong></td>
+        <td>Python & Django Developers, Node.js & Nest.js Developers, Laravel & PHP Developers, ASP.NET Core Developers, Go (Golang) Engineers.</td>
+      </tr>
+      <tr>
+        <td><strong>Mobile App Developers</strong></td>
+        <td>Flutter Developers, React Native Developers, Native iOS (Swift) Developers, Native Android (Kotlin) Developers.</td>
+      </tr>
+      <tr>
+        <td><strong>Cloud & DevOps</strong></td>
+        <td>AWS Certified Architects, Kubernetes / Docker SRE Engineers, Terraform IaC Specialists, CI/CD Pipeline Automation Engineers.</td>
+      </tr>
+    </table>
+  </div>
+
+  <!-- SECTION 4: SECTORS & DOMAIN EXPERTISE -->
+  <div class="avoid-break">
+    <div class="section-title">
+      <span class="number">04</span> Industries & Domain Expertise
+    </div>
+    <table>
+      <tr>
+        <th style="width: 25%;">Industry</th>
+        <th>Key Engineered Solutions</th>
+      </tr>
+      <tr>
+        <td><strong>Retail & eCommerce</strong></td>
+        <td>Omnichannel POS, real-time inventory sync, automated replenishment, high-conversion multi-vendor marketplaces. (Featured: <em>Osia Hypermart</em>)</td>
+      </tr>
+      <tr>
+        <td><strong>FinTech & Trading</strong></td>
+        <td>Algorithmic trading platforms, automated loan underwriting pipelines, digital wallets, broker integrations, payment gateways.</td>
+      </tr>
+      <tr>
+        <td><strong>Healthcare & MedTech</strong></td>
+        <td>HIPAA-compliant telemedicine platforms, encrypted WebRTC video consults, patient EHR/EMR portals, automated appointment scheduling.</td>
+      </tr>
+      <tr>
+        <td><strong>Logistics & Supply Chain</strong></td>
+        <td>Real-time fleet tracking, dynamic route optimization, warehouse management systems (WMS), automated dispatching.</td>
+      </tr>
+      <tr>
+        <td><strong>Real Estate & Property</strong></td>
+        <td>Property management systems, MLS integration, automated lead capture CRMs, virtual unit inspection platforms.</td>
+      </tr>
+      <tr>
+        <td><strong>GIS & Location Analytics</strong></td>
+        <td>Geospatial data mapping, spatial querying engines, interactive vector maps, location intelligence dashboards.</td>
+      </tr>
+      <tr>
+        <td><strong>HR Tech & Recruitment</strong></td>
+        <td>Applicant Tracking Systems (ATS), autonomous candidate screening agents, employee self-service portals. (Featured: <em>Silver One</em>)</td>
+      </tr>
+      <tr>
+        <td><strong>Education & EdTech</strong></td>
+        <td>Interactive LMS portals, online exam proctoring engines, student progress analytics, virtual live classrooms.</td>
+      </tr>
+      <tr>
+        <td><strong>Non-Profit & Procurement</strong></td>
+        <td>Donor management portals, fundraising campaign tools, supplier procurement portals, automated RFQ workflows.</td>
+      </tr>
+    </table>
+  </div>
+
+  <!-- SECTION 5: CLIENT CASE STUDIES & TESTIMONIALS -->
+  <div class="avoid-break">
+    <div class="section-title">
+      <span class="number">05</span> Case Studies & Verified Client Impact
+    </div>
+
+    <div style="margin-bottom: 12px;">
+      <div style="font-weight: 700; font-size: 13.5px; color: #0f172a; margin-bottom: 2px;">
+        Case Study 1: Omnichannel Retail & Cloud POS Transformation
+      </div>
+      <div style="font-size: 12px; color: #334155;">
+        Scaled a 150-store retail chain with an integrated cloud POS, offline transaction sync, and automated replenishment. Achieved 99.99% uptime, reduced checkout times by 42%, and eliminated stock discrepancies.
+      </div>
+    </div>
+
+    <div style="margin-bottom: 12px;">
+      <div style="font-weight: 700; font-size: 13.5px; color: #0f172a; margin-bottom: 2px;">
+        Case Study 2: AI-Powered FinTech Loan Approval Engine
+      </div>
+      <div style="font-size: 12px; color: #334155;">
+        Engineered a machine learning credit scoring pipeline for a digital lender. Reduced loan processing latency from 48 hours to under 3 minutes with automated bank statement OCR and fraud scoring.
+      </div>
+    </div>
+
+    <div style="margin-bottom: 14px;">
+      <div style="font-weight: 700; font-size: 13.5px; color: #0f172a; margin-bottom: 2px;">
+        Case Study 3: HIPAA-Compliant Telehealth & WebRTC Platform
+      </div>
+      <div style="font-size: 12px; color: #334155;">
+        Delivered a cross-platform WebRTC medical video consultation and EHR application now serving over 50,000 monthly active patient appointments with zero compliance or security breaches.
+      </div>
+    </div>
+
+    <div class="quote-box">
+      "I sincerely thank Emperor Smart Solutions and the team for the wonderful application they have developed for me. I will be keeping in touch with them to do more projects in future."
+      <div class="quote-author">— Brett Susan, Managing Director, Global Commerce Corp</div>
+    </div>
+    <div class="quote-box">
+      "The algorithmic trading platform engineered by Emperor delivered ultra-low latency and 99.99% uptime. Their technical depth and architectural precision are unmatched."
+      <div class="quote-author">— Marcus Vance, Chief Technology Officer, Apex Capital & Algorithms</div>
+    </div>
+    <div class="quote-box">
+      "Working with Emperor transformed our enterprise software. They delivered complex cloud microservices ahead of schedule with flawless reliability and real performance gains."
+      <div class="quote-author">— Elena Rostova, VP of Product Engineering, NovaTech Solutions</div>
+    </div>
+  </div>
+
+  <div class="page-break"></div>
+
+  <!-- SECTION 6: BOT TRAINING FAQS -->
+  <div class="avoid-break">
+    <div class="section-title">
+      <span class="number">06</span> Frequently Asked Questions (Bot Reference)
+    </div>
+
+    <div class="qa-box">
+      <div class="qa-question">Q: Where is Emperor Smart Solutions located?</div>
+      <div class="qa-answer">Emperor Smart Solutions is headquartered at 202, Shitiratna Complex, Panchvati, Navrangpura, Ahmedabad - 380009, Gujarat, India. The company delivers solutions globally across USA, UK, Europe, UAE, Canada, and Australia.</div>
+    </div>
+
+    <div class="qa-box">
+      <div class="qa-question">Q: How can a client get in touch or request a project quote?</div>
+      <div class="qa-answer">Direct Phone & WhatsApp: +91 63591 20081 | Email: emperorsmartsolutions@gmail.com or sales@emperorsmartsolutions.com. Inquiries receive responses within 24 hours.</div>
+    </div>
+
+    <div class="qa-box">
+      <div class="qa-question">Q: What are the primary services offered?</div>
+      <div class="qa-answer">Custom Web & SaaS Engineering (Next.js, Node), Mobile Apps (Flutter, React Native), Enterprise AI & RAG As A Service, Cloud & DevOps (AWS, Azure, Kubernetes), Cybersecurity (Zero-Trust, Pentesting), Data Engineering (Snowflake, Kafka), ERP/CRM implementations, Algo Trading engines, and MLM systems.</div>
+    </div>
+
+    <div class="qa-box">
+      <div class="qa-question">Q: How does Emperor Smart Solutions protect client confidentiality?</div>
+      <div class="qa-answer">100% of engagements are protected under strict bilateral Non-Disclosure Agreements (NDAs). Emperor Smart Solutions is ISO 27001 (Information Security) and ISO 9001 (Quality Management) certified.</div>
+    </div>
+
+    <div class="qa-box">
+      <div class="qa-question">Q: What is RAG As A Service and how does it prevent AI hallucinations?</div>
+      <div class="qa-answer">Retrieval-Augmented Generation (RAG) grounds Large Language Models in your company's proprietary documents (PDFs, DBs, docs) converted into high-dimensional vector embeddings. It produces accurate, real-time answers with source citations without needing expensive model re-training.</div>
+    </div>
+
+    <div class="qa-box">
+      <div class="qa-question">Q: What are the typical project budget tiers?</div>
+      <div class="qa-answer">Budgets range from Under ₹50,000 for rapid prototypes, ₹50,000 – ₹2,00,000 for standard web/app modules, ₹2,00,000 – ₹5,00,000 for comprehensive bespoke applications, and ₹5,00,000+ for enterprise-scale platforms, AI pipelines, and algo trading systems.</div>
+    </div>
+
+    <div class="qa-box">
+      <div class="qa-question">Q: What development methodology is used?</div>
+      <div class="qa-answer">Agile Scrum and Kanban frameworks with two-week iterative sprint cycles, test-driven development (TDD), daily standups, and transparent CI/CD deployment pipelines.</div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer-note">
+    <strong>Emperor Smart Solutions</strong> &nbsp;·&nbsp; Ahmedabad, Gujarat, India &nbsp;·&nbsp; Phone/WhatsApp: +91 63591 20081 &nbsp;·&nbsp; Email: emperorsmartsolutions@gmail.com<br>
+    © 2026 Emperor Smart Solutions. All Rights Reserved. ISO 27001 & ISO 9001 Certified.
+  </div>
+
+</div>
+
+</body>
+</html>

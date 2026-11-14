@@ -1,4 +1,5 @@
-import CustomSoftwareContent from '../../../components/services/CustomSoftwareContent';
+import ServicePageTemplate from '../../../components/services/ServicePageTemplate';
+import { mernStackConfig } from '../../../data/servicePagesData';
 
 export const metadata = {
   title: 'MERN Stack Development (MongoDB, Express, React, Node) | Emperor Smart Solutions',
@@ -6,5 +7,5 @@ export const metadata = {
 };
 
 export default function MernStackPage() {
-  return <CustomSoftwareContent />;
+  return <ServicePageTemplate config={mernStackConfig} />;
 }

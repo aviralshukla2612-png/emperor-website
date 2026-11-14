@@ -1,10 +1,11 @@
-import AISolutionsContent from '../../../components/services/AISolutionsContent';
+import ServicePageTemplate from '../../../components/services/ServicePageTemplate';
+import { appliedAiConfig } from '../../../data/servicePagesData';
 
 export const metadata = {
-  title: 'Applied AI Services | Emperor Smart Solutions',
-  description: 'Applied Artificial Intelligence models, computer vision, document OCR, and predictive business telemetry.',
+  title: 'Applied AI & Predictive Machine Learning | Emperor Smart Solutions',
+  description: 'Enterprise machine learning, predictive time-series forecasting, computer vision, and real-time anomaly detection.',
 };
 
 export default function AppliedAIPage() {
-  return <AISolutionsContent />;
+  return <ServicePageTemplate config={appliedAiConfig} />;
 }
