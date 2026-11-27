@@ -19,17 +19,16 @@ export default function RootLayout({ children }) {
     <html lang="en">
       <head>
         {/* Google Tag Manager */}
-        <Script
-          src="https://www.googletagmanager.com/gtm.js?id=GTM-T6B93FDT"
-          strategy="afterInteractive"
+        <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-T6B93FDT" />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `
+              window.dataLayer = window.dataLayer || [];
+              function gtag(){dataLayer.push(arguments);}
+              gtag('js', new Date());
+            `,
+          }}
         />
-        <Script id="google-tag-manager" strategy="afterInteractive">
-          {`
-            window.dataLayer = window.dataLayer || [];
-            function gtag(){dataLayer.push(arguments);}
-            gtag('js', new Date());
-          `}
-        </Script>
       </head>
       <body className="antialiased min-h-screen bg-[#090A0D] text-[#FFFFFF] selection:bg-[#C8CDD4] selection:text-[#090A0D]">
         {/* Google Tag Manager (noscript) */}
