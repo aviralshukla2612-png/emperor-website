@@ -903,5 +903,170 @@ export const BLOG_POSTS = {
         ]
       }
     ]
+  },
+  'how-to-make-your-business-visible-on-chatgpt-gemini-and-google-ai-search-in-2027': {
+    slug: 'how-to-make-your-business-visible-on-chatgpt-gemini-and-google-ai-search-in-2027',
+    title: 'How to Make Your Business Visible on ChatGPT, Gemini and Google AI Search in 2027',
+    metaTitle: 'How to Make Your Business Visible on ChatGPT, Gemini & Google AI Search in 2027',
+    metaDescription: 'Learn how AI search chooses businesses to recommend and follow a 7-step guide and 30-day plan to make your business visible on ChatGPT, Gemini, and Google AI Search in 2027.',
+    metaKeywords: [
+      'AI search optimization',
+      'ChatGPT SEO',
+      'Google AI Search',
+      'Gemini visibility',
+      'GEO',
+      'AEO'
+    ],
+    author: 'Emperor Smart Solutions',
+    authorRole: 'Enterprise Web & AI Consultancy',
+    date: 'December 26, 2026',
+    readTime: '9 min read',
+    category: 'AI & SEO',
+    featuredImage: '/images/ai-powered-cost-savings-operational-expenses.jpg',
+    excerpt: 'A practical 7-step guide and 30-day plan to get your business recommended by ChatGPT, Gemini, and Google AI Search in 2027—without falling for AI SEO myths.',
+    intro: [
+      'Picture a customer who needs exactly what you sell. Instead of scrolling through Google results, they ask ChatGPT, “Who is the best option near me, and why?” They get three or four names. If yours isn’t there, you never knew you lost the sale.',
+      'This is already normal behaviour. In a BrightLocal survey, 45% of consumers said they use ChatGPT or similar AI tools to find local business recommendations.',
+      'The good news is that AI visibility isn’t magic, and you don’t need a huge budget. This guide to AI search optimization explains how AI picks businesses, what to fix first, and which popular “hacks” to ignore.',
+      'Quick answer: To make your business visible on ChatGPT, Gemini and Google AI Search, let their crawlers read your site and publish pages that answer real customer questions. Keep your business details identical everywhere, and earn genuine reviews and mentions on other websites. Nobody can guarantee the top spot, but these steps improve your chances on every platform.'
+    ],
+    sections: [
+      {
+        id: 'how-ai-search-chooses',
+        heading: 'How does AI search choose which businesses to recommend?',
+        level: 'h2',
+        content: [
+          'AI assistants combine what they learned in training with what they find in a live search. You can’t edit their training, but you can influence what they find today.',
+          'Google describes two parts of this process in its guide to generative AI features. First, the system pulls relevant pages from Google’s normal search index. Second, it splits one question into several related searches, which Google calls “query fan-out”. So a question like “best accountant for a small online shop” may also trigger searches about fees, tax filing, software and reviews. A business that covers those topics well has more ways to be found.',
+          'Your own website matters more than many owners expect. BrightLocal studied about 200,000 local AI searches and found that business websites made up 93% of the unique sites used as sources. Google Business Profile alone supplied about 28.5% of all citations, but ChatGPT hardly used it.'
+        ],
+        bulletPoints: [
+          'Google AI Mode and AI Overviews: Looks at Google’s search index and Google Business Profile — prioritize strong SEO and a complete Business Profile.',
+          'ChatGPT: Looks at live web results, business websites, and sources like Yelp and Bing — allow its crawler and get listed beyond Google.',
+          'Gemini app: Uses its training plus Google Search for fresh information — the same work you do for Google.',
+          'Microsoft Copilot: Looks at Bing’s index — prioritize Bing Webmaster Tools and Bing Places.'
+        ]
+      },
+      {
+        id: '7-steps-ai-visibility',
+        heading: '7 steps to get your business recommended by AI',
+        level: 'h2',
+        steps: [
+          {
+            number: '1',
+            title: 'Check that AI tools can read your website',
+            description: 'Start here, because nothing else helps if the crawlers are blocked. Make sure robots.txt does not block OAI-SearchBot for ChatGPT, confirm Search generative AI is set to “Include” in Google Search Console, and verify your site in Bing Webmaster Tools.'
+          },
+          {
+            number: '2',
+            title: 'Say clearly what you do, for whom, and where',
+            description: 'Avoid vague slogans like “Empowering your tomorrow”. State your service, location, turnaround time, and promise clearly. Give each main service its own page with price range, service area, process, and who it is not right for.'
+          },
+          {
+            number: '3',
+            title: 'Answer the questions customers really ask',
+            description: 'Collect real questions from sales calls, WhatsApp chats, emails, and reviews—such as cost, timelines, what to check before choosing a provider, and which option fits best. Answer plainly in the first two sentences, then add detail below.'
+          },
+          {
+            number: '4',
+            title: 'Share something only you know',
+            description: 'Publish unique, first-hand expert content: real project results, before-and-after photos, common mistakes you see, your own price data, or tests you ran. Include the author’s name and experience.'
+          },
+          {
+            number: '5',
+            title: 'Keep your business details the same everywhere',
+            description: 'Use identical name, address, phone number, hours, and services across Google Business Profile, Bing Places, Apple Business Connect, social profiles, and industry directories. Keep Google Merchant Center feeds accurate if you sell products.'
+          },
+          {
+            number: '6',
+            title: 'Earn real reviews and mentions',
+            description: 'Ahrefs studied 75,000 brands and found strong correlations between AI visibility and mentions on YouTube (~0.74) and other websites (0.66–0.71). Ask happy customers for honest reviews, reply to them, offer expert media comments, and never buy fake reviews.'
+          },
+          {
+            number: '7',
+            title: 'Use video and helpful images',
+            description: 'Record short, clear answers to common customer questions and post them on YouTube with your business name, service, and city in the title and description, then embed them on the matching page.'
+          }
+        ]
+      },
+      {
+        id: 'ai-seo-myths',
+        heading: 'AI SEO myths you can skip',
+        level: 'h2',
+        content: [
+          'You will hear many names for this work: AI search optimization, ChatGPT SEO, AI SEO, generative engine optimization (GEO) and answer engine optimization (AEO). Google’s position is that, for its own search, it is all still SEO.',
+          'Be careful with anyone who promises a “number 1 ranking on ChatGPT”. SparkToro and Gumshoe ran the same prompts many times and found less than a 1 in 100 chance of getting the same list of brands twice. There is no fixed first position to sell.'
+        ],
+        bulletPoints: [
+          'You do not need to create an llms.txt file (Google Search does not use it).',
+          'You do not need to break your content into tiny chunks (Google understands multi-topic pages).',
+          'You do not need special schema for AI (regular structured data is still useful for rich results).',
+          'You do not need to rewrite everything in an “AI-friendly” style (write for people, with clear headings).'
+        ]
+      },
+      {
+        id: 'measure-ai-visibility',
+        heading: 'How to measure your AI visibility',
+        level: 'h2',
+        content: [
+          'A single search on your own phone proves very little. Track these instead:'
+        ],
+        bulletPoints: [
+          'Appearance rate: Write 10 buyer questions without your brand name, run them monthly in ChatGPT, Gemini, and Google AI Mode, and note how often you appear.',
+          'Google impressions: Check the generative AI performance report in Search Console.',
+          'Copilot citations: Check the AI Performance report in Bing Webmaster Tools.',
+          'ChatGPT visits: In Google Analytics, look for traffic tagged utm_source=chatgpt.com.',
+          'Real enquiries: Add “How did you hear about us?” to your contact form with AI assistants as an option.'
+        ]
+      },
+      {
+        id: '30-day-plan',
+        heading: 'Your 30-day AI visibility plan',
+        level: 'h2',
+        steps: [
+          {
+            number: '1',
+            title: 'Week 1: Technical & Baseline Check',
+            description: 'Check robots.txt, Search Console, and Bing Webmaster Tools. Record your starting appearance rate.'
+          },
+          {
+            number: '2',
+            title: 'Week 2: Clarify Core Pages',
+            description: 'Rewrite your homepage and top three service pages with clear facts, prices, and locations.'
+          },
+          {
+            number: '3',
+            title: 'Week 3: Listings & Reviews',
+            description: 'Correct every business listing and ask 10 recent customers for an honest review.'
+          },
+          {
+            number: '4',
+            title: 'Week 4: Expert Content & Video',
+            description: 'Publish one expert article and one short video answering your most common customer question. Repeat Weeks 3 and 4 monthly.'
+          }
+        ]
+      },
+      {
+        id: 'faq-ai-visibility',
+        heading: 'Frequently asked questions',
+        level: 'h2',
+        bulletPoints: [
+          'How do I get my business to show up on ChatGPT? Allow OAI-SearchBot to access your site, publish clear service pages, and get listed and reviewed on trusted third-party websites.',
+          'Is SEO still important in 2027? Yes. Google’s AI features use the same search index and core ranking systems as normal results.',
+          'What is the difference between SEO, GEO and AEO? SEO helps pages rank in search results; GEO and AEO aim to get your brand cited inside AI answers. In practice, most of the work overlaps.',
+          'How long does it take to appear in AI search? Technical fixes are picked up once pages are recrawled, while reviews and mentions build over months.',
+          'Can a small business compete with big brands? Yes—especially on specific questions where a clear local or specialized answer beats a vague national page.'
+        ]
+      },
+      {
+        id: 'start-with-one-page-today',
+        heading: 'Start with one page today',
+        level: 'h2',
+        content: [
+          'AI search rewards what good businesses already do: explain things clearly, keep promises, and earn trust from real customers. Your job is to make that easy for machines to find and confirm.',
+          'Open your most important service page now and ask one question: “Could a stranger tell what we do, where, for whom, and at what price in 10 seconds?” If the answer is no, that page is your first step to becoming visible on ChatGPT, Gemini and Google AI Search in 2027.'
+        ]
+      }
+    ]
   }
 };

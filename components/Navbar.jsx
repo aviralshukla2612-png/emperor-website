@@ -997,7 +997,7 @@ export default function Navbar() {
               aria-label="Emperor Smart Solution Homepage"
             >
               {/* Metallic Silver Highlighted Logo Asset */}
-              <div className="relative w-6 h-6 sm:w-6.5 sm:h-6.5 rounded-lg bg-gradient-to-br from-[#161a22] via-[#202530] to-[#090A0D] p-0.5 border border-[#C8CDD4]/25 shadow-md flex items-center justify-center transition-all duration-300 group-hover:shadow-[0_0_15px_rgba(200,205,212,0.3)] group-hover:border-[#C8CDD4]/60">
+              <div className="relative w-8 h-8 sm:w-9 sm:h-9 flex items-center justify-center shrink-0">
                 <img
                   src="/logo/e-logoicon.webp"
                   alt="Emperor Smart Solution"

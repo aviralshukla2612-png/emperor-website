@@ -101,7 +101,7 @@ export default function Footer() {
           <div className="lg:col-span-4 flex flex-col">
             {/* Company Brand Logo */}
             <Link href="/" className="inline-flex items-center gap-3 group mb-5">
-              <div className="relative w-7 h-7 shrink-0 rounded-lg bg-gradient-to-br from-[#111318] via-[#161a22] to-[#090A0D] p-1 border border-[rgba(200,205,212,0.18)] shadow-xs flex items-center justify-center">
+              <div className="relative w-9 h-9 shrink-0 flex items-center justify-center">
                 <img
                   src="/logo/e-logoicon.webp"
                   alt="Emperor Smart Solutions"

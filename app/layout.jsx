@@ -18,6 +18,9 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en">
       <head>
+        {/* SEO Master Tool */}
+        <script async src="https://seomastertool.emperorsmartsolutions.com/p/emp.js?k=emp_pk_455faa2fa234144805a2" />
+
         {/* Google Tag Manager */}
         <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-T6B93FDT" />
         <script

@@ -9,6 +9,17 @@ import { ArrowRight, ChevronRight, Clock, Calendar, ArrowUpRight } from 'lucide-
 
 const BLOG_ITEMS = [
   {
+    title: 'How to Make Your Business Visible on ChatGPT, Gemini and Google AI Search in 2027',
+    slug: 'how-to-make-your-business-visible-on-chatgpt-gemini-and-google-ai-search-in-2027',
+    image: '/images/ai-powered-cost-savings-operational-expenses.jpg',
+    category: 'AI & SEO',
+    date: 'Dec 26, 2026',
+    readTime: '9 min read',
+    excerpt: 'A practical 7-step guide and 30-day plan to get your business recommended by ChatGPT, Gemini, and Google AI Search in 2027—without falling for AI SEO myths.',
+    showButton: true,
+    buttonText: 'Read More'
+  },
+  {
     title: 'How to Choose the Best Website Development Company for Your Business in 2026',
     slug: 'how-to-choose-the-best-website-development-company-for-your-business-in-2026',
     image: '/images/how-to-choose-best-website-development-company.jpeg',
@@ -29,28 +40,6 @@ const BLOG_ITEMS = [
     excerpt: 'A complete, practical guide on how to choose an eCommerce website development company, compare platforms like Shopify and WooCommerce, evaluate security and technical SEO, and ask the right questions before hiring.',
     showButton: true,
     buttonText: 'Read More'
-  },
-  {
-    title: 'Laravel 11 vs ASP.NET Core 8: Enterprise Performance Benchmarks',
-    image: '/images/coming_soon_blog.jpg',
-    category: 'Architecture & Frameworks',
-    date: 'Coming Soon',
-    readTime: '6 min read',
-    excerpt: 'In-depth concurrency stress tests, memory allocation metrics, and latency comparisons between PHP Laravel 11 Octane and Microsoft .NET 8 Kestrel web servers.',
-    showButton: true,
-    buttonText: 'Read More',
-    isComingSoon: true
-  },
-  {
-    title: 'Designing Zero-Downtime Microservices with Event-Driven Kafka',
-    image: '/images/coming_soon_blog.jpg',
-    category: 'Cloud & Microservices',
-    date: 'Coming Soon',
-    readTime: '7 min read',
-    excerpt: 'Enterprise strategies for schema registry versioning, partition balancing, dead-letter pipelines, and blue-green consumer migrations without packet drop.',
-    showButton: true,
-    buttonText: 'Read More',
-    isComingSoon: true
   }
 ];
 
@@ -80,7 +69,7 @@ export default function BlogIndexContent() {
           setPosts(mapped);
         }
       })
-      .catch(() => {});
+      .catch(() => { });
   }, []);
 
   return (
@@ -88,12 +77,12 @@ export default function BlogIndexContent() {
       <Navbar />
 
       <main className="relative z-10 pt-[72px]">
-        
+
         {/* =========================================================================
             HERO BANNER: DARK BG & SILVER TEXT
             ========================================================================= */}
         <section className="relative pt-24 pb-20 sm:pt-32 sm:pb-28 px-4 sm:px-6 lg:px-12 border-b border-white/10 overflow-hidden bg-[#06070A]">
-          
+
           {/* Subtle Ambient Waves & Glow */}
           <div className="absolute inset-0 pointer-events-none select-none overflow-hidden">
             <img
@@ -106,7 +95,7 @@ export default function BlogIndexContent() {
           </div>
 
           <div className="relative z-10 max-w-7xl mx-auto">
-            
+
             {/* Breadcrumb Navigation */}
             <div className="flex items-center gap-2 text-xs sm:text-sm text-[#8E97A6] font-medium tracking-wide mb-6">
               <Link href="/" className="hover:text-white transition-colors">Home</Link>
@@ -135,7 +124,7 @@ export default function BlogIndexContent() {
             ========================================================================= */}
         <section className="py-20 sm:py-28 px-4 sm:px-6 lg:px-12 bg-[#090A0E] border-b border-white/10">
           <div className="max-w-7xl mx-auto">
-            
+
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
               {posts.map((item, idx) => {
                 const itemHref = item.slug ? `/blog/${item.slug}` : '/blog';

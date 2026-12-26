@@ -1,5 +1,17 @@
 export const INSIGHTS = [
   {
+    id: 'how-to-make-your-business-visible-on-chatgpt-gemini-and-google-ai-search-in-2027',
+    title: 'How to Make Your Business Visible on ChatGPT, Gemini and Google AI Search in 2027',
+    excerpt: 'A practical 7-step guide and 30-day plan to get your business recommended by ChatGPT, Gemini, and Google AI Search in 2027—without falling for AI SEO myths.',
+    date: 'December 26, 2026',
+    category: 'AI & SEO',
+    readTime: '9 min read',
+    slug: 'how-to-make-your-business-visible-on-chatgpt-gemini-and-google-ai-search-in-2027',
+    image: '/images/ai-powered-cost-savings-operational-expenses.jpg',
+    gradient: 'from-slate-500/10 via-slate-100 to-zinc-500/10',
+    type: 'ai-seo'
+  },
+  {
     id: 'how-to-choose-best-website-development-company',
     title: 'How to Choose the Best Website Development Company for Your Business in 2026',
     excerpt: 'A complete, jargon-free guide on what a web development company really does, services you actually need, realistic costs, red flags to avoid, and exact questions to ask before hiring in 2026.',
@@ -22,29 +34,5 @@ export const INSIGHTS = [
     image: '/images/how-to-choose-ecommerce-website-development-company.jpeg',
     gradient: 'from-purple-500/10 via-slate-100 to-pink-500/10',
     type: 'ecommerce'
-  },
-  {
-    id: 'laravel-vs-aspnet',
-    title: 'Laravel 11 vs ASP.NET Core 8: Enterprise Performance Benchmarks',
-    excerpt: 'In-depth concurrency stress tests, memory allocation metrics, and latency comparisons between PHP Laravel 11 Octane and Microsoft .NET 8 Kestrel web servers.',
-    date: 'Coming Soon',
-    category: 'Architecture & Frameworks',
-    readTime: '6 min read',
-    slug: 'laravel-11-vs-aspnet-core-8-enterprise-benchmarks',
-    image: '/images/coming_soon_blog.jpg',
-    isComingSoon: true,
-    type: 'architecture'
-  },
-  {
-    id: 'kafka-microservices',
-    title: 'Designing Zero-Downtime Microservices with Event-Driven Kafka',
-    excerpt: 'Enterprise strategies for schema registry versioning, partition balancing, dead-letter pipelines, and blue-green consumer migrations without packet drop.',
-    date: 'Coming Soon',
-    category: 'Cloud & Microservices',
-    readTime: '7 min read',
-    slug: 'designing-zero-downtime-microservices-with-event-driven-kafka',
-    image: '/images/coming_soon_blog.jpg',
-    isComingSoon: true,
-    type: 'cloud'
   }
 ];
