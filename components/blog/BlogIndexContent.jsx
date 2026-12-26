@@ -11,7 +11,7 @@ const BLOG_ITEMS = [
   {
     title: 'How to Make Your Business Visible on ChatGPT, Gemini and Google AI Search in 2027',
     slug: 'how-to-make-your-business-visible-on-chatgpt-gemini-and-google-ai-search-in-2027',
-    image: '/images/ai-powered-cost-savings-operational-expenses.jpg',
+    image: '/images/WhatsApp Image 2026-12-26 at 16.41.54 (6).jpeg',
     category: 'AI & SEO',
     date: 'Dec 26, 2026',
     readTime: '9 min read',

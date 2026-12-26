@@ -7,7 +7,7 @@ export const INSIGHTS = [
     category: 'AI & SEO',
     readTime: '9 min read',
     slug: 'how-to-make-your-business-visible-on-chatgpt-gemini-and-google-ai-search-in-2027',
-    image: '/images/ai-powered-cost-savings-operational-expenses.jpg',
+    image: '/images/WhatsApp Image 2026-12-26 at 16.41.54 (6).jpeg',
     gradient: 'from-slate-500/10 via-slate-100 to-zinc-500/10',
     type: 'ai-seo'
   },

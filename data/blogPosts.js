@@ -922,7 +922,7 @@ export const BLOG_POSTS = {
     date: 'December 26, 2026',
     readTime: '9 min read',
     category: 'AI & SEO',
-    featuredImage: '/images/ai-powered-cost-savings-operational-expenses.jpg',
+    featuredImage: '/images/WhatsApp Image 2026-12-26 at 16.41.54 (6).jpeg',
     excerpt: 'A practical 7-step guide and 30-day plan to get your business recommended by ChatGPT, Gemini, and Google AI Search in 2027—without falling for AI SEO myths.',
     intro: [
       'Picture a customer who needs exactly what you sell. Instead of scrolling through Google results, they ask ChatGPT, “Who is the best option near me, and why?” They get three or four names. If yours isn’t there, you never knew you lost the sale.',
@@ -951,6 +951,7 @@ export const BLOG_POSTS = {
         id: '7-steps-ai-visibility',
         heading: '7 steps to get your business recommended by AI',
         level: 'h2',
+        image: '/images/WhatsApp Image 2026-12-26 at 16.41.54 (3).jpeg',
         steps: [
           {
             number: '1',
@@ -993,6 +994,7 @@ export const BLOG_POSTS = {
         id: 'ai-seo-myths',
         heading: 'AI SEO myths you can skip',
         level: 'h2',
+        image: '/images/WhatsApp Image 2026-12-26 at 16.41.54 (2).jpeg',
         content: [
           'You will hear many names for this work: AI search optimization, ChatGPT SEO, AI SEO, generative engine optimization (GEO) and answer engine optimization (AEO). Google’s position is that, for its own search, it is all still SEO.',
           'Be careful with anyone who promises a “number 1 ranking on ChatGPT”. SparkToro and Gumshoe ran the same prompts many times and found less than a 1 in 100 chance of getting the same list of brands twice. There is no fixed first position to sell.'
@@ -1008,6 +1010,7 @@ export const BLOG_POSTS = {
         id: 'measure-ai-visibility',
         heading: 'How to measure your AI visibility',
         level: 'h2',
+        image: '/images/WhatsApp Image 2026-12-26 at 16.41.54 (1).jpeg',
         content: [
           'A single search on your own phone proves very little. Track these instead:'
         ],
@@ -1023,6 +1026,7 @@ export const BLOG_POSTS = {
         id: '30-day-plan',
         heading: 'Your 30-day AI visibility plan',
         level: 'h2',
+        image: '/images/WhatsApp Image 2026-12-26 at 16.41.54.jpeg',
         steps: [
           {
             number: '1',
