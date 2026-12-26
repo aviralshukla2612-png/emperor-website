@@ -258,6 +258,16 @@ export default function BlogPostContent({ post }) {
               <span>Table of Contents</span>
             </div>
             <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-sm text-slate-700 font-medium">
+              {post.sections && post.slug !== 'how-to-choose-the-best-website-development-company-for-your-business-in-2026' ? (
+                post.sections.map((sec, idx) => (
+                  <li key={sec.id}>
+                    <a href={`#${sec.id}`} className="hover:text-slate-950 hover:underline flex items-center gap-2">
+                      <span className="text-slate-400 text-xs">{String(idx + 1).padStart(2, '0')}.</span> {sec.heading}
+                    </a>
+                  </li>
+                ))
+              ) : (
+                <>
               <li>
                 <a href="#why-it-matters" className="hover:text-slate-950 hover:underline flex items-center gap-2">
                   <span className="text-slate-400 text-xs">01.</span> Why Choice of Company Matters
@@ -298,6 +308,8 @@ export default function BlogPostContent({ post }) {
                   <span className="text-slate-400 text-xs">08.</span> Frequently Asked Questions
                 </a>
               </li>
+                </>
+              )}
             </ul>
           </div>
 
