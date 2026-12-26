@@ -323,6 +323,63 @@ export default function BlogPostContent({ post }) {
             </div>
           )}
 
+          {/* Dynamic Sections Renderer (for posts with post.sections, e.g. AI Visibility 2027) */}
+          {post.sections && post.slug !== 'how-to-choose-the-best-website-development-company-for-your-business-in-2026' ? (
+            <div className="space-y-14">
+              {post.sections.map((section) => (
+                <section key={section.id} id={section.id} className="scroll-mt-24">
+                  <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-950 tracking-tight mb-6 pb-3 border-b border-slate-200">
+                    {section.heading}
+                  </h2>
+                  {section.image && (
+                    <div className="mb-8 rounded-2xl overflow-hidden border border-slate-200 shadow-sm">
+                      <img
+                        src={section.image}
+                        alt={section.heading}
+                        className="w-full h-auto object-cover"
+                      />
+                    </div>
+                  )}
+                  {section.content && (
+                    <div className="space-y-4 text-base sm:text-lg text-slate-700 leading-relaxed mb-6">
+                      {section.content.map((para, pIdx) => (
+                        <p key={pIdx}>{para}</p>
+                      ))}
+                    </div>
+                  )}
+                  {section.bulletPoints && (
+                    <div className="grid grid-cols-1 gap-3 mb-6">
+                      {section.bulletPoints.map((bullet, bIdx) => (
+                        <div key={bIdx} className="flex items-start gap-3 p-4 rounded-2xl bg-slate-50 border border-slate-200/80">
+                          <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
+                          <span className="text-sm sm:text-base font-medium text-slate-800">{bullet}</span>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                  {section.steps && (
+                    <div className="space-y-4 mb-6">
+                      {section.steps.map((step, sIdx) => (
+                        <div key={sIdx} className="p-5 rounded-2xl bg-slate-50 border border-slate-200/80">
+                          <h3 className="text-lg font-bold text-slate-950 mb-2">
+                            {step.number}. {step.title}
+                          </h3>
+                          <p className="text-sm sm:text-base text-slate-700 leading-relaxed">{step.description}</p>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                  {section.closingText && (
+                    <p className="text-base sm:text-lg text-slate-700 leading-relaxed font-medium mt-4">
+                      {section.closingText}
+                    </p>
+                  )}
+                </section>
+              ))}
+            </div>
+          ) : (
+            <>
+
           {/* Section: Why Choice of Website Development Company Matters */}
           <section id="why-it-matters" className="mb-16 scroll-mt-24">
             <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-950 tracking-tight mb-6 pb-3 border-b border-slate-200">
@@ -923,6 +980,8 @@ export default function BlogPostContent({ post }) {
               </AnimatedButton>
             </div>
           </section>
+            </>
+          )}
 
         </div>
       </main>
