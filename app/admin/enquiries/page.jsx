@@ -27,7 +27,7 @@ const STATUS_BADGES = {
   CONTACTED: 'bg-sky-500/10 text-sky-400 border-sky-500/20',
   QUALIFIED: 'bg-indigo-500/10 text-indigo-400 border-indigo-500/20',
   CONVERTED: 'bg-violet-500/10 text-violet-400 border-violet-500/20',
-  CLOSED: 'bg-slate-500/10 text-slate-400 border-slate-500/20',
+  CLOSED: 'bg-slate-500/10 text-slate-600 border-slate-500/20',
 };
 
 export default function AdminEnquiriesPage() {
@@ -160,15 +160,15 @@ export default function AdminEnquiriesPage() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-xl sm:text-2xl font-extrabold text-white">Contact Enquiries</h1>
-          <p className="text-xs text-slate-400 mt-1">
+          <h1 className="text-xl sm:text-2xl font-extrabold text-slate-900">Contact Enquiries</h1>
+          <p className="text-xs text-slate-600 mt-1">
             Manage incoming sales leads, client briefs, and follow-up notes.
           </p>
         </div>
 
         <button
           onClick={handleExportCsv}
-          className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-semibold text-slate-200 transition-colors cursor-pointer shrink-0"
+          className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-slate-200 text-xs font-semibold text-slate-200 transition-colors cursor-pointer shrink-0"
         >
           <Download className="w-3.5 h-3.5" />
           <span>Export Authorized CSV</span>
@@ -176,7 +176,7 @@ export default function AdminEnquiriesPage() {
       </div>
 
       {/* Filter and Search Bar */}
-      <div className="p-4 rounded-2xl bg-[#0B0E14] border border-white/10 flex flex-col md:flex-row items-center justify-between gap-4">
+      <div className="p-4 rounded-2xl bg-white text-slate-900 border border-slate-200 flex flex-col md:flex-row items-center justify-between gap-4">
         {/* Status Pills */}
         <div className="flex flex-wrap items-center gap-1.5 w-full md:w-auto">
           {STATUS_OPTIONS.map((status) => (
@@ -188,8 +188,8 @@ export default function AdminEnquiriesPage() {
               }}
               className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
                 selectedStatus === status
-                  ? 'bg-indigo-600 text-white shadow-sm'
-                  : 'text-slate-400 hover:text-white hover:bg-white/5'
+                  ? 'bg-slate-900 text-white text-slate-900 shadow-sm'
+                  : 'text-slate-600 hover:text-slate-900 hover:bg-white/5'
               }`}
             >
               {status}
@@ -204,14 +204,14 @@ export default function AdminEnquiriesPage() {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search name, email, phone..."
-            className="w-full pl-9 pr-4 py-1.5 bg-[#121722] border border-white/10 rounded-xl text-xs text-white placeholder-slate-500 focus:outline-none focus:border-indigo-500"
+            className="w-full pl-9 pr-4 py-1.5 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 placeholder-slate-500 focus:outline-none focus:border-indigo-500"
           />
           <Search className="w-4 h-4 text-slate-500 absolute left-3 top-2 pointer-events-none" />
         </form>
       </div>
 
       {/* Enquiries Table */}
-      <div className="bg-[#0B0E14] border border-white/10 rounded-2xl overflow-hidden">
+      <div className="bg-white text-slate-900 border border-slate-200 rounded-2xl overflow-hidden">
         {isLoading ? (
           <div className="py-20 text-center text-xs text-slate-500">
             Loading enquiries...
@@ -224,7 +224,7 @@ export default function AdminEnquiriesPage() {
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs border-collapse">
               <thead>
-                <tr className="border-b border-white/10 text-slate-400 font-semibold uppercase tracking-wider text-[11px] bg-white/[0.02]">
+                <tr className="border-b border-slate-200 text-slate-600 font-semibold uppercase tracking-wider text-[11px] bg-white/[0.02]">
                   <th className="py-3.5 px-4">Contact</th>
                   <th className="py-3.5 px-4">Service & Budget</th>
                   <th className="py-3.5 px-4">Status</th>
@@ -236,13 +236,13 @@ export default function AdminEnquiriesPage() {
                 {enquiries.map((enq) => (
                   <tr key={enq.id} className="hover:bg-white/[0.02] transition-colors">
                     <td className="py-3.5 px-4">
-                      <p className="font-semibold text-white">{enq.fullName}</p>
-                      <p className="text-slate-400 text-[11px] mt-0.5">{enq.email}</p>
+                      <p className="font-semibold text-slate-900">{enq.fullName}</p>
+                      <p className="text-slate-600 text-[11px] mt-0.5">{enq.email}</p>
                       <p className="text-slate-500 text-[10px]">{enq.countryCode} {enq.phone}</p>
                     </td>
 
                     <td className="py-3.5 px-4">
-                      <p className="text-slate-300 font-medium">{enq.service || 'General Inbound'}</p>
+                      <p className="text-slate-700 font-medium">{enq.service || 'General Inbound'}</p>
                       <p className="text-slate-500 text-[11px] mt-0.5">{enq.budget || enq.customBudget || 'Unspecified'}</p>
                     </td>
 
@@ -250,7 +250,7 @@ export default function AdminEnquiriesPage() {
                       <select
                         value={enq.status}
                         onChange={(e) => handleStatusChange(enq.id, e.target.value)}
-                        className={`text-[11px] font-semibold px-2 py-1 rounded-lg border bg-[#121722] cursor-pointer focus:outline-none ${STATUS_BADGES[enq.status] || ''}`}
+                        className={`text-[11px] font-semibold px-2 py-1 rounded-lg border bg-slate-50 cursor-pointer focus:outline-none ${STATUS_BADGES[enq.status] || ''}`}
                       >
                         <option value="NEW">NEW</option>
                         <option value="CONTACTED">CONTACTED</option>
@@ -260,14 +260,14 @@ export default function AdminEnquiriesPage() {
                       </select>
                     </td>
 
-                    <td className="py-3.5 px-4 text-slate-400 text-[11px]">
+                    <td className="py-3.5 px-4 text-slate-600 text-[11px]">
                       {new Date(enq.createdAt).toLocaleDateString()}
                     </td>
 
                     <td className="py-3.5 px-4 text-right space-x-2">
                       <button
                         onClick={() => openDetailModal(enq.id)}
-                        className="p-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-slate-300 hover:text-white transition-colors cursor-pointer"
+                        className="p-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-slate-700 hover:text-slate-900 transition-colors cursor-pointer"
                         title="View Enquiry & Notes"
                       >
                         <Eye className="w-3.5 h-3.5" />
@@ -289,7 +289,7 @@ export default function AdminEnquiriesPage() {
 
         {/* Pagination Footer */}
         {totalPages > 1 && (
-          <div className="p-4 border-t border-white/10 flex items-center justify-between text-xs text-slate-400">
+          <div className="p-4 border-t border-slate-200 flex items-center justify-between text-xs text-slate-600">
             <span>Showing page {page} of {totalPages} ({total} total enquiries)</span>
             <div className="flex gap-1.5">
               <button
@@ -314,24 +314,24 @@ export default function AdminEnquiriesPage() {
       {/* Enquiry Detail Slide-Over / Modal */}
       {selectedEnquiry && (
         <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="w-full max-w-2xl bg-[#0B0E14] border border-white/10 rounded-2xl p-6 max-h-[90vh] overflow-y-auto space-y-6">
-            <div className="flex items-center justify-between pb-4 border-b border-white/10">
+          <div className="w-full max-w-2xl bg-white text-slate-900 border border-slate-200 rounded-2xl p-6 max-h-[90vh] overflow-y-auto space-y-6">
+            <div className="flex items-center justify-between pb-4 border-b border-slate-200">
               <div>
-                <h2 className="text-lg font-bold text-white">{selectedEnquiry.fullName}</h2>
-                <p className="text-xs text-slate-400 mt-0.5">
+                <h2 className="text-lg font-bold text-slate-900">{selectedEnquiry.fullName}</h2>
+                <p className="text-xs text-slate-600 mt-0.5">
                   Submitted via {selectedEnquiry.sourcePage || '/contact'} on {new Date(selectedEnquiry.createdAt).toLocaleString()}
                 </p>
               </div>
               <button
                 onClick={() => setSelectedEnquiry(null)}
-                className="p-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-slate-400 hover:text-white cursor-pointer"
+                className="p-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-slate-600 hover:text-slate-900 cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
             {/* Quick Contact & Status Banner */}
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 p-4 rounded-xl bg-[#121722] border border-white/5 text-xs">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs">
               <div>
                 <span className="text-slate-500 block text-[10px] uppercase font-semibold">Email</span>
                 <a href={`mailto:${selectedEnquiry.email}`} className="text-indigo-400 hover:underline font-medium">
@@ -349,7 +349,7 @@ export default function AdminEnquiriesPage() {
                 <select
                   value={selectedEnquiry.status}
                   onChange={(e) => handleStatusChange(selectedEnquiry.id, e.target.value)}
-                  className={`mt-0.5 text-[11px] font-semibold px-2 py-0.5 rounded border bg-[#0B0E14] cursor-pointer ${STATUS_BADGES[selectedEnquiry.status] || ''}`}
+                  className={`mt-0.5 text-[11px] font-semibold px-2 py-0.5 rounded border bg-white text-slate-900 cursor-pointer ${STATUS_BADGES[selectedEnquiry.status] || ''}`}
                 >
                   <option value="NEW">NEW</option>
                   <option value="CONTACTED">CONTACTED</option>
@@ -362,27 +362,27 @@ export default function AdminEnquiriesPage() {
 
             {/* Scope & Budget Details */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
-              <div className="p-3.5 rounded-xl bg-[#121722] border border-white/5">
+              <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
                 <span className="text-slate-500 block text-[10px] uppercase font-semibold">Service Category</span>
-                <span className="text-white font-medium mt-1 block">{selectedEnquiry.service || 'Not specified'}</span>
+                <span className="text-slate-900 font-medium mt-1 block">{selectedEnquiry.service || 'Not specified'}</span>
               </div>
-              <div className="p-3.5 rounded-xl bg-[#121722] border border-white/5">
+              <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
                 <span className="text-slate-500 block text-[10px] uppercase font-semibold">Budget Allocation</span>
-                <span className="text-white font-medium mt-1 block">{selectedEnquiry.budget || selectedEnquiry.customBudget || 'Not specified'}</span>
+                <span className="text-slate-900 font-medium mt-1 block">{selectedEnquiry.budget || selectedEnquiry.customBudget || 'Not specified'}</span>
               </div>
             </div>
 
             {/* Message Box */}
             <div>
-              <span className="text-slate-400 block text-xs font-semibold mb-2">Client Brief / Message</span>
-              <div className="p-4 rounded-xl bg-[#121722] border border-white/5 text-xs text-slate-200 leading-relaxed whitespace-pre-wrap">
+              <span className="text-slate-600 block text-xs font-semibold mb-2">Client Brief / Message</span>
+              <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-200 leading-relaxed whitespace-pre-wrap">
                 {selectedEnquiry.message}
               </div>
             </div>
 
             {/* Internal Team Notes */}
-            <div className="pt-4 border-t border-white/10 space-y-4">
-              <h3 className="text-xs font-bold text-white uppercase tracking-wider">
+            <div className="pt-4 border-t border-slate-200 space-y-4">
+              <h3 className="text-xs font-bold text-slate-900 uppercase tracking-wider">
                 Internal Follow-Up Notes ({selectedEnquiry.notes?.length || 0})
               </h3>
 
@@ -392,12 +392,12 @@ export default function AdminEnquiriesPage() {
                   value={newNote}
                   onChange={(e) => setNewNote(e.target.value)}
                   placeholder="Add private note (e.g. Called client, scheduled discovery call)..."
-                  className="flex-1 px-3 py-2 bg-[#121722] border border-white/10 rounded-xl text-xs text-white placeholder-slate-500 focus:outline-none focus:border-indigo-500"
+                  className="flex-1 px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 placeholder-slate-500 focus:outline-none focus:border-indigo-500"
                 />
                 <button
                   type="submit"
                   disabled={isAddingNote || !newNote.trim()}
-                  className="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold disabled:opacity-50 transition-colors cursor-pointer shrink-0"
+                  className="px-4 py-2 rounded-xl bg-slate-900 text-white hover:bg-indigo-500 text-slate-900 text-xs font-semibold disabled:opacity-50 transition-colors cursor-pointer shrink-0"
                 >
                   {isAddingNote ? 'Saving...' : 'Add Note'}
                 </button>
@@ -408,7 +408,7 @@ export default function AdminEnquiriesPage() {
                   <p className="text-[11px] text-slate-500 italic">No internal notes added yet.</p>
                 ) : (
                   selectedEnquiry.notes?.map((n) => (
-                    <div key={n.id} className="p-3 rounded-lg bg-[#121722] border border-white/5 text-xs">
+                    <div key={n.id} className="p-3 rounded-lg bg-slate-50 border border-slate-200 text-xs">
                       <p className="text-slate-200">{n.note}</p>
                       <p className="text-[10px] text-slate-500 mt-1 flex items-center gap-2">
                         <span>{n.author?.name || 'Administrator'}</span>
