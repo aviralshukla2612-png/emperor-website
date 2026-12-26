@@ -27,7 +27,7 @@ import { apiRequest } from '../../lib/api';
 
 const STATUS_BADGES = {
   PUBLISHED: 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20',
-  DRAFT: 'bg-slate-500/10 text-slate-400 border-slate-500/20',
+  DRAFT: 'bg-slate-500/10 text-slate-600 border-slate-500/20',
   SCHEDULED: 'bg-amber-500/10 text-amber-400 border-amber-500/20',
   ARCHIVED: 'bg-rose-500/10 text-rose-400 border-rose-500/20',
 };
@@ -281,8 +281,8 @@ export default function AdminBlogPage() {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-xl sm:text-2xl font-extrabold text-white">Blog & Insights CMS</h1>
-          <p className="text-xs text-slate-400 mt-1">
+          <h1 className="text-xl sm:text-2xl font-extrabold text-slate-900">Blog & Insights CMS</h1>
+          <p className="text-xs text-slate-600 mt-1">
             Author, schedule, and publish technical thought leadership articles directly to the public website.
           </p>
         </div>
@@ -290,14 +290,14 @@ export default function AdminBlogPage() {
         <div className="flex items-center gap-2">
           <button
             onClick={() => setIsCategoryModalOpen(true)}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-semibold text-slate-300 transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-slate-200 text-xs font-semibold text-slate-700 transition-colors cursor-pointer"
           >
             <Layers className="w-3.5 h-3.5" />
             <span>Manage Categories</span>
           </button>
           <button
             onClick={openCreateModal}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#C8CDD4] hover:bg-white text-[#090A0D] font-semibold text-xs transition-colors cursor-pointer shadow-md shadow-indigo-600/20"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-semibold text-xs transition-colors cursor-pointer shadow-md shadow-indigo-600/20"
           >
             <Plus className="w-4 h-4" />
             <span>New Article</span>
@@ -306,7 +306,7 @@ export default function AdminBlogPage() {
       </div>
 
       {/* Filter Bar */}
-      <div className="p-4 rounded-2xl bg-[#0B0E14] border border-white/10 flex flex-col md:flex-row items-center justify-between gap-4">
+      <div className="p-4 rounded-2xl bg-white text-slate-900 border border-slate-200 flex flex-col md:flex-row items-center justify-between gap-4">
         <div className="flex items-center gap-2">
           {['ALL', 'PUBLISHED', 'DRAFT', 'SCHEDULED'].map((s) => (
             <button
@@ -315,7 +315,7 @@ export default function AdminBlogPage() {
               className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
                 selectedStatus === s
                   ? 'bg-[#C8CDD4] text-[#090A0D]'
-                  : 'text-slate-400 hover:text-white hover:bg-white/5'
+                  : 'text-slate-600 hover:text-slate-900 hover:bg-white/5'
               }`}
             >
               {s}
@@ -329,14 +329,14 @@ export default function AdminBlogPage() {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search articles by title or keyword..."
-            className="w-full pl-9 pr-4 py-1.5 bg-[#121722] border border-white/10 rounded-xl text-xs text-white placeholder-slate-500 focus:outline-none focus:border-[#C8CDD4]"
+            className="w-full pl-9 pr-4 py-1.5 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 placeholder-slate-500 focus:outline-none focus:border-[#C8CDD4]"
           />
           <Search className="w-4 h-4 text-slate-500 absolute left-3 top-2 pointer-events-none" />
         </form>
       </div>
 
       {/* Posts Table */}
-      <div className="bg-[#0B0E14] border border-white/10 rounded-2xl overflow-hidden">
+      <div className="bg-white text-slate-900 border border-slate-200 rounded-2xl overflow-hidden">
         {isLoading ? (
           <div className="py-20 text-center text-xs text-slate-500">
             Loading articles...
@@ -349,7 +349,7 @@ export default function AdminBlogPage() {
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs border-collapse">
               <thead>
-                <tr className="border-b border-white/10 text-slate-400 font-semibold uppercase tracking-wider text-[11px] bg-white/[0.02]">
+                <tr className="border-b border-slate-200 text-slate-600 font-semibold uppercase tracking-wider text-[11px] bg-white/[0.02]">
                   <th className="py-3.5 px-4">Article Title & Slug</th>
                   <th className="py-3.5 px-4">Category</th>
                   <th className="py-3.5 px-4">Author</th>
@@ -362,15 +362,15 @@ export default function AdminBlogPage() {
                 {posts.map((post) => (
                   <tr key={post.id} className="hover:bg-white/[0.02] transition-colors">
                     <td className="py-3.5 px-4 max-w-xs sm:max-w-md">
-                      <p className="font-semibold text-white truncate">{post.title}</p>
+                      <p className="font-semibold text-slate-900 truncate">{post.title}</p>
                       <p className="text-slate-500 text-[11px] font-mono mt-0.5 truncate">/blog/{post.slug}</p>
                     </td>
 
-                    <td className="py-3.5 px-4 text-slate-300">
+                    <td className="py-3.5 px-4 text-slate-700">
                       {post.category?.name || 'Uncategorized'}
                     </td>
 
-                    <td className="py-3.5 px-4 text-slate-400">
+                    <td className="py-3.5 px-4 text-slate-600">
                       {post.authorName}
                     </td>
 
@@ -386,7 +386,7 @@ export default function AdminBlogPage() {
                       </button>
                     </td>
 
-                    <td className="py-3.5 px-4 text-slate-400 text-[11px]">
+                    <td className="py-3.5 px-4 text-slate-600 text-[11px]">
                       {post.publishedAt ? new Date(post.publishedAt).toLocaleDateString() : '—'}
                     </td>
 
@@ -395,14 +395,14 @@ export default function AdminBlogPage() {
                         <Link
                           href={`/blog/${post.slug}`}
                           target="_blank"
-                          className="inline-flex items-center justify-center p-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-slate-300 hover:text-white transition-colors"
+                          className="inline-flex items-center justify-center p-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-slate-700 hover:text-slate-900 transition-colors"
                           title="View Public Article"
                         >
                           <ExternalLink className="w-3.5 h-3.5" />
                         </Link>
                         <button
                           onClick={() => openEditModal(post)}
-                          className="inline-flex items-center justify-center p-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-slate-300 hover:text-white transition-colors cursor-pointer"
+                          className="inline-flex items-center justify-center p-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-slate-700 hover:text-slate-900 transition-colors cursor-pointer"
                           title="Edit Article"
                         >
                           <Edit2 className="w-3.5 h-3.5" />
@@ -427,14 +427,14 @@ export default function AdminBlogPage() {
       {/* Editor Modal */}
       {isEditorOpen && (
         <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="w-full max-w-4xl bg-[#0B0E14] border border-white/10 rounded-2xl p-6 max-h-[92vh] overflow-y-auto space-y-4">
-            <div className="flex items-center justify-between pb-3 border-b border-white/10">
-              <h2 className="text-base font-bold text-white">
+          <div className="w-full max-w-4xl bg-white text-slate-900 border border-slate-200 rounded-2xl p-6 max-h-[92vh] overflow-y-auto space-y-4">
+            <div className="flex items-center justify-between pb-3 border-b border-slate-200">
+              <h2 className="text-base font-bold text-slate-900">
                 {editingPost ? 'Edit Blog Article' : 'Compose New Blog Article'}
               </h2>
               <button
                 onClick={() => setIsEditorOpen(false)}
-                className="p-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-slate-400 hover:text-white cursor-pointer"
+                className="p-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-slate-600 hover:text-slate-900 cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -443,37 +443,37 @@ export default function AdminBlogPage() {
             <form onSubmit={handleSubmit} className="space-y-4 text-xs">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-slate-300 font-semibold mb-1">Article Title</label>
+                  <label className="block text-slate-700 font-semibold mb-1">Article Title</label>
                   <input
                     type="text"
                     required
                     value={formData.title}
                     onChange={handleTitleChange}
                     placeholder="e.g. Building Enterprise RAG Pipelines in 2026"
-                    className="w-full px-3 py-2 bg-[#121722] border border-white/10 rounded-xl text-white focus:outline-none focus:border-[#C8CDD4] font-medium"
+                    className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 focus:outline-none focus:border-[#C8CDD4] font-medium"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-slate-300 font-semibold mb-1">URL Slug</label>
+                  <label className="block text-slate-700 font-semibold mb-1">URL Slug</label>
                   <input
                     type="text"
                     required
                     value={formData.slug}
                     onChange={(e) => setFormData({ ...formData, slug: e.target.value })}
                     placeholder="e.g. building-enterprise-rag-pipelines-2026"
-                    className="w-full px-3 py-2 bg-[#121722] border border-white/10 rounded-xl text-white focus:outline-none focus:border-[#C8CDD4] font-mono text-[11px]"
+                    className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 focus:outline-none focus:border-[#C8CDD4] font-mono text-[11px]"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-4 gap-4">
                 <div>
-                  <label className="block text-slate-300 font-semibold mb-1">Category</label>
+                  <label className="block text-slate-700 font-semibold mb-1">Category</label>
                   <select
                     value={formData.categoryId}
                     onChange={(e) => setFormData({ ...formData, categoryId: e.target.value })}
-                    className="w-full px-3 py-2 bg-[#121722] border border-white/10 rounded-xl text-white focus:outline-none focus:border-[#C8CDD4]"
+                    className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 focus:outline-none focus:border-[#C8CDD4]"
                   >
                     <option value="">Select Category</option>
                     {categories.map((c) => (
@@ -483,32 +483,32 @@ export default function AdminBlogPage() {
                 </div>
 
                 <div>
-                  <label className="block text-slate-300 font-semibold mb-1">Author Name</label>
+                  <label className="block text-slate-700 font-semibold mb-1">Author Name</label>
                   <input
                     type="text"
                     value={formData.authorName}
                     onChange={(e) => setFormData({ ...formData, authorName: e.target.value })}
-                    className="w-full px-3 py-2 bg-[#121722] border border-white/10 rounded-xl text-white focus:outline-none focus:border-[#C8CDD4]"
+                    className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 focus:outline-none focus:border-[#C8CDD4]"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-slate-300 font-semibold mb-1">Estimated Read Time</label>
+                  <label className="block text-slate-700 font-semibold mb-1">Estimated Read Time</label>
                   <input
                     type="text"
                     value={formData.readTime}
                     onChange={(e) => setFormData({ ...formData, readTime: e.target.value })}
                     placeholder="e.g. 7 min read"
-                    className="w-full px-3 py-2 bg-[#121722] border border-white/10 rounded-xl text-white focus:outline-none focus:border-[#C8CDD4]"
+                    className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 focus:outline-none focus:border-[#C8CDD4]"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-slate-300 font-semibold mb-1">Publication Status</label>
+                  <label className="block text-slate-700 font-semibold mb-1">Publication Status</label>
                   <select
                     value={formData.status}
                     onChange={(e) => setFormData({ ...formData, status: e.target.value })}
-                    className="w-full px-3 py-2 bg-[#121722] border border-white/10 rounded-xl text-white focus:outline-none focus:border-[#C8CDD4] font-semibold"
+                    className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 focus:outline-none focus:border-[#C8CDD4] font-semibold"
                   >
                     <option value="DRAFT">DRAFT</option>
                     <option value="PUBLISHED">PUBLISHED</option>
@@ -519,11 +519,11 @@ export default function AdminBlogPage() {
               </div>
 
               {/* Cover & Hero Background Image Section */}
-              <div className="p-4 rounded-xl bg-[#121722] border border-white/10 space-y-3">
-                <label className="block text-slate-300 font-semibold text-xs">Cover Image</label>
+              <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-3">
+                <label className="block text-slate-700 font-semibold text-xs">Cover Image</label>
                 <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4">
                   {formData.coverImage && (
-                    <img src={formData.coverImage} alt="Cover preview" className="w-36 h-20 object-cover rounded-lg border border-white/10 shrink-0" />
+                    <img src={formData.coverImage} alt="Cover preview" className="w-36 h-20 object-cover rounded-lg border border-slate-200 shrink-0" />
                   )}
                   <div className="flex-1 w-full flex items-center gap-2">
                     <input
@@ -531,9 +531,9 @@ export default function AdminBlogPage() {
                       value={formData.coverImage}
                       onChange={(e) => setFormData({ ...formData, coverImage: e.target.value })}
                       placeholder="/images/cover.jpg or upload ->"
-                      className="flex-1 px-3 py-2 bg-[#0B0E14] border border-white/10 rounded-lg text-white text-xs"
+                      className="flex-1 px-3 py-2 bg-white text-slate-900 border border-slate-200 rounded-lg text-slate-900 text-xs"
                     />
-                    <label className="px-3.5 py-2 rounded-lg bg-[#C8CDD4] hover:bg-white text-[#090A0D] text-xs font-semibold cursor-pointer shrink-0">
+                    <label className="px-3.5 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold cursor-pointer shrink-0">
                       {isUploading ? 'Uploading...' : 'Upload Image'}
                       <input type="file" accept="image/*" onChange={handleFileUpload} className="hidden" />
                     </label>
@@ -542,37 +542,37 @@ export default function AdminBlogPage() {
               </div>
 
               <div>
-                <label className="block text-slate-300 font-semibold mb-1">Summary / Excerpt</label>
+                <label className="block text-slate-700 font-semibold mb-1">Summary / Excerpt</label>
                 <textarea
                   rows={2}
                   required
                   value={formData.excerpt}
                   onChange={(e) => setFormData({ ...formData, excerpt: e.target.value })}
                   placeholder="Concise overview displayed on listing cards..."
-                  className="w-full px-3 py-2 bg-[#121722] border border-white/10 rounded-xl text-white focus:outline-none focus:border-[#C8CDD4] leading-relaxed"
+                  className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 focus:outline-none focus:border-[#C8CDD4] leading-relaxed"
                 />
               </div>
 
               <div>
-                <label className="block text-slate-300 font-semibold mb-1">Article Content (Markdown / Intro Summary)</label>
+                <label className="block text-slate-700 font-semibold mb-1">Article Content (Markdown / Intro Summary)</label>
                 <textarea
                   rows={5}
                   required
                   value={formData.content}
                   onChange={(e) => setFormData({ ...formData, content: e.target.value })}
                   placeholder="Introductory summary or markdown content..."
-                  className="w-full p-3 bg-[#121722] border border-white/10 rounded-xl text-white font-mono text-[11px] focus:outline-none focus:border-[#C8CDD4] leading-relaxed"
+                  className="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 font-mono text-[11px] focus:outline-none focus:border-[#C8CDD4] leading-relaxed"
                 />
               </div>
 
               {/* Structured H2 Sections Builder */}
-              <div className="p-4 rounded-xl bg-[#121722] border border-white/10 space-y-4">
+              <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-4">
                 <div className="flex items-center justify-between">
                   <div>
                     <span className="text-[11px] text-[#C8CDD4] font-bold uppercase tracking-wider block">
                       Structured H2 Sections (Fixed Blog Layout)
                     </span>
-                    <span className="text-[10px] text-slate-400">
+                    <span className="text-[10px] text-slate-600">
                       Each block renders as an H2 heading, optional image, paragraphs, and bullet points.
                     </span>
                   </div>
@@ -587,16 +587,16 @@ export default function AdminBlogPage() {
                         ],
                       }))
                     }
-                    className="px-3 py-1.5 rounded-lg bg-[#C8CDD4] hover:bg-white text-[#090A0D] text-[11px] font-semibold"
+                    className="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-[11px] font-semibold"
                   >
                     + Add H2 Section
                   </button>
                 </div>
 
                 {(formData.sections || []).map((sec, idx) => (
-                  <div key={sec.id || idx} className="p-3.5 rounded-xl bg-[#0B0E14] border border-white/10 space-y-3">
+                  <div key={sec.id || idx} className="p-3.5 rounded-xl bg-white text-slate-900 border border-slate-200 space-y-3">
                     <div className="flex items-center justify-between">
-                      <span className="text-[10px] font-bold text-slate-400 uppercase">Section #{idx + 1} (H2)</span>
+                      <span className="text-[10px] font-bold text-slate-600 uppercase">Section #{idx + 1} (H2)</span>
                       <button
                         type="button"
                         onClick={() =>
@@ -619,7 +619,7 @@ export default function AdminBlogPage() {
                         updated[idx] = { ...updated[idx], heading: e.target.value };
                         setFormData({ ...formData, sections: updated });
                       }}
-                      className="w-full px-3 py-2 bg-[#121722] border border-white/10 rounded-lg text-white text-xs font-semibold"
+                      className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg text-slate-900 text-xs font-semibold"
                     />
                     <div className="flex items-center gap-2">
                       <input
@@ -631,9 +631,9 @@ export default function AdminBlogPage() {
                           updated[idx] = { ...updated[idx], image: e.target.value };
                           setFormData({ ...formData, sections: updated });
                         }}
-                        className="flex-1 px-3 py-1.5 bg-[#121722] border border-white/10 rounded-lg text-white text-[11px]"
+                        className="flex-1 px-3 py-1.5 bg-slate-50 border border-slate-200 rounded-lg text-slate-900 text-[11px]"
                       />
-                      <label className="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white text-[11px] font-semibold cursor-pointer">
+                      <label className="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-slate-900 text-[11px] font-semibold cursor-pointer">
                         Upload
                         <input
                           type="file"
@@ -669,7 +669,7 @@ export default function AdminBlogPage() {
                         updated[idx] = { ...updated[idx], content: e.target.value.split(/\n\n+/).filter(Boolean) };
                         setFormData({ ...formData, sections: updated });
                       }}
-                      className="w-full p-2.5 bg-[#121722] border border-white/10 rounded-lg text-white text-[11px]"
+                      className="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-lg text-slate-900 text-[11px]"
                     />
                     <textarea
                       rows={2}
@@ -680,65 +680,65 @@ export default function AdminBlogPage() {
                         updated[idx] = { ...updated[idx], bulletPoints: e.target.value.split('\n').filter((l) => l.trim()) };
                         setFormData({ ...formData, sections: updated });
                       }}
-                      className="w-full p-2.5 bg-[#121722] border border-white/10 rounded-lg text-white text-[11px]"
+                      className="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-lg text-slate-900 text-[11px]"
                     />
                   </div>
                 ))}
               </div>
 
               {/* Optional SEO Meta Fields */}
-              <details className="p-4 rounded-xl bg-[#121722] border border-white/5">
+              <details className="p-4 rounded-xl bg-slate-50 border border-slate-200">
                 <summary className="text-[11px] text-[#C8CDD4] font-bold uppercase tracking-wider cursor-pointer select-none">
                   Optional: SEO Settings (Meta Title, Keywords, Description)
                 </summary>
-                <div className="space-y-3 mt-3 pt-3 border-t border-white/5">
+                <div className="space-y-3 mt-3 pt-3 border-t border-slate-200">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
-                    <label className="block text-slate-400 font-medium mb-1">Meta Title</label>
+                    <label className="block text-slate-600 font-medium mb-1">Meta Title</label>
                     <input
                       type="text"
                       value={formData.metaTitle}
                       onChange={(e) => setFormData({ ...formData, metaTitle: e.target.value })}
                       placeholder="Title tag for Google SERP..."
-                      className="w-full px-3 py-1.5 bg-[#0B0E14] border border-white/10 rounded-lg text-white"
+                      className="w-full px-3 py-1.5 bg-white text-slate-900 border border-slate-200 rounded-lg text-slate-900"
                     />
                   </div>
                   <div>
-                    <label className="block text-slate-400 font-medium mb-1">Meta Keywords</label>
+                    <label className="block text-slate-600 font-medium mb-1">Meta Keywords</label>
                     <input
                       type="text"
                       value={formData.metaKeywords}
                       onChange={(e) => setFormData({ ...formData, metaKeywords: e.target.value })}
                       placeholder="keyword1, keyword2, keyword3"
-                      className="w-full px-3 py-1.5 bg-[#0B0E14] border border-white/10 rounded-lg text-white"
+                      className="w-full px-3 py-1.5 bg-white text-slate-900 border border-slate-200 rounded-lg text-slate-900"
                     />
                   </div>
                 </div>
                 <div>
-                  <label className="block text-slate-400 font-medium mb-1">Meta Description</label>
+                  <label className="block text-slate-600 font-medium mb-1">Meta Description</label>
                   <input
                     type="text"
                     value={formData.metaDescription}
                     onChange={(e) => setFormData({ ...formData, metaDescription: e.target.value })}
                     placeholder="Short 150-160 character description..."
-                    className="w-full px-3 py-1.5 bg-[#0B0E14] border border-white/10 rounded-lg text-white"
+                    className="w-full px-3 py-1.5 bg-white text-slate-900 border border-slate-200 rounded-lg text-slate-900"
                   />
                 </div>
                 </div>
               </details>
 
-              <div className="flex justify-end gap-2 pt-4 border-t border-white/10">
+              <div className="flex justify-end gap-2 pt-4 border-t border-slate-200">
                 <button
                   type="button"
                   onClick={() => setIsEditorOpen(false)}
-                  className="px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-slate-300 transition-colors cursor-pointer"
+                  className="px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-slate-700 transition-colors cursor-pointer"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={isSaving}
-                  className="px-5 py-2 rounded-xl bg-[#C8CDD4] hover:bg-white text-[#090A0D] font-semibold transition-colors disabled:opacity-50 cursor-pointer"
+                  className="px-5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-semibold transition-colors disabled:opacity-50 cursor-pointer"
                 >
                   {isSaving ? 'Saving Article...' : 'Save Article'}
                 </button>
@@ -751,12 +751,12 @@ export default function AdminBlogPage() {
       {/* Category Management Modal */}
       {isCategoryModalOpen && (
         <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="w-full max-w-md bg-[#0B0E14] border border-white/10 rounded-2xl p-6 space-y-4">
-            <div className="flex items-center justify-between pb-3 border-b border-white/10">
-              <h2 className="text-base font-bold text-white">Manage Blog Categories</h2>
+          <div className="w-full max-w-md bg-white text-slate-900 border border-slate-200 rounded-2xl p-6 space-y-4">
+            <div className="flex items-center justify-between pb-3 border-b border-slate-200">
+              <h2 className="text-base font-bold text-slate-900">Manage Blog Categories</h2>
               <button
                 onClick={() => setIsCategoryModalOpen(false)}
-                className="p-1 rounded bg-white/5 text-slate-400 hover:text-white"
+                className="p-1 rounded bg-white/5 text-slate-600 hover:text-slate-900"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -764,19 +764,19 @@ export default function AdminBlogPage() {
 
             <form onSubmit={handleCreateCategory} className="space-y-3 text-xs">
               <div>
-                <label className="block text-slate-300 font-semibold mb-1">Category Name</label>
+                <label className="block text-slate-700 font-semibold mb-1">Category Name</label>
                 <input
                   type="text"
                   required
                   value={newCatName}
                   onChange={(e) => setNewCatName(e.target.value)}
                   placeholder="e.g. Machine Learning"
-                  className="w-full px-3 py-2 bg-[#121722] border border-white/10 rounded-xl text-white"
+                  className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-slate-900"
                 />
               </div>
               <button
                 type="submit"
-                className="w-full py-2 bg-[#C8CDD4] hover:bg-white text-[#090A0D] font-semibold rounded-xl transition-colors cursor-pointer"
+                className="w-full py-2 bg-slate-900 hover:bg-slate-800 text-white font-semibold rounded-xl transition-colors cursor-pointer"
               >
                 Add Category
               </button>
@@ -786,7 +786,7 @@ export default function AdminBlogPage() {
               {categories.map((cat) => (
                 <div key={cat.id} className="py-2.5 flex items-center justify-between">
                   <div>
-                    <span className="font-semibold text-white">{cat.name}</span>
+                    <span className="font-semibold text-slate-900">{cat.name}</span>
                     <span className="text-[10px] text-slate-500 block">/{cat.slug} • {cat._count?.posts || 0} articles</span>
                   </div>
                   <button
