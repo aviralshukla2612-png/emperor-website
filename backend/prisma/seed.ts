@@ -245,6 +245,24 @@ async function main() {
     update: aiArticle,
     create: aiArticle,
   });
+
+  const aiVisibility2027Article = {
+    slug: 'how-to-make-your-business-visible-on-chatgpt-gemini-and-google-ai-search-in-2027',
+    title: 'How to Make Your Business Visible on ChatGPT, Gemini and Google AI Search in 2027',
+    excerpt: 'A practical 7-step guide and 30-day plan to get your business recommended by ChatGPT, Gemini, and Google AI Search in 2027—without falling for AI SEO myths.',
+    content: 'Picture a customer who needs exactly what you sell. Instead of scrolling through Google results, they ask ChatGPT, “Who is the best option near me, and why?”',
+    coverImage: '/images/WhatsApp Image 2026-12-26 at 16.41.54 (6).jpeg',
+    authorName: 'Emperor Smart Solutions',
+    status: ContentStatus.PUBLISHED,
+    publishedAt: new Date('2026-12-26T00:00:00Z'),
+    readTime: '9 min read',
+  };
+
+  await prisma.blogPost.upsert({
+    where: { slug: aiVisibility2027Article.slug },
+    update: aiVisibility2027Article,
+    create: aiVisibility2027Article,
+  });
   console.log('✓ Seeded Blog Posts.');
 
   // 4. Seed Portfolio Projects
