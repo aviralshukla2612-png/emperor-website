@@ -101,9 +101,10 @@ export default function AdminLayout({ children }) {
   const [isCheckingAuth, setIsCheckingAuth] = useState(true);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
-  const isAuthPage = pathname === '/admin/login' || 
-                     pathname === '/admin/forgot-password' || 
-                     pathname === '/admin/reset-password';
+  const cleanPath = pathname?.replace(/\/+$/, '') || '';
+  const isAuthPage = cleanPath === '/admin/login' || 
+                     cleanPath === '/admin/forgot-password' || 
+                     cleanPath === '/admin/reset-password';
 
   useEffect(() => {
     if (isAuthPage) {
