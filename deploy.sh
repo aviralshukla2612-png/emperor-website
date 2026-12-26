@@ -24,6 +24,7 @@ docker compose up -d --build
 GATEWAY_NET=$(docker inspect melayurveda_gateway_prod -f '{{range $k,$v := .NetworkSettings.Networks}}{{$k}}{{end}}' 2>/dev/null || true)
 if [ -n "$GATEWAY_NET" ]; then
   docker network connect "$GATEWAY_NET" emperor-website 2>/dev/null || true
+  docker network connect "$GATEWAY_NET" emperor-backend 2>/dev/null || true
 fi
 
 echo "Cleaning up unused Docker images..."
