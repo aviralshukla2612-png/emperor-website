@@ -686,11 +686,12 @@ export default function AdminBlogPage() {
                 ))}
               </div>
 
-              {/* SEO Meta Fields */}
-              <div className="p-4 rounded-xl bg-[#121722] border border-white/5 space-y-3">
-                <span className="text-[10px] text-[#C8CDD4] font-bold uppercase tracking-wider block">
-                  Search Engine Optimization (SEO Metadata)
-                </span>
+              {/* Optional SEO Meta Fields */}
+              <details className="p-4 rounded-xl bg-[#121722] border border-white/5">
+                <summary className="text-[11px] text-[#C8CDD4] font-bold uppercase tracking-wider cursor-pointer select-none">
+                  Optional: SEO Settings (Meta Title, Keywords, Description)
+                </summary>
+                <div className="space-y-3 mt-3 pt-3 border-t border-white/5">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
                     <label className="block text-slate-400 font-medium mb-1">Meta Title</label>
@@ -723,7 +724,8 @@ export default function AdminBlogPage() {
                     className="w-full px-3 py-1.5 bg-[#0B0E14] border border-white/10 rounded-lg text-white"
                   />
                 </div>
-              </div>
+                </div>
+              </details>
 
               <div className="flex justify-end gap-2 pt-4 border-t border-white/10">
                 <button
