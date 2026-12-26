@@ -115,7 +115,7 @@ export default function ContactSection() {
     setIsSubmitting(true);
 
     try {
-      const apiUrl = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000/api/v1';
+      const apiUrl = process.env.NEXT_PUBLIC_API_URL || '/api/v1';
       const response = await fetch(`${apiUrl}/public/contact`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
