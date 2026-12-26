@@ -130,6 +130,7 @@ export default function AdminBlogPage() {
       slug: post.slug,
       excerpt: post.excerpt,
       content: post.content,
+      sections: Array.isArray(post.sections) ? post.sections : [],
       coverImage: post.coverImage || '/images/how-to-choose-best-website-development-company.jpeg',
       authorName: post.authorName,
       categoryId: post.categoryId || '',
