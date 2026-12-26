@@ -57,6 +57,7 @@ export default function AdminBlogPage() {
     slug: '',
     excerpt: '',
     content: '',
+    sections: [],
     coverImage: '',
     authorName: 'Emperor Smart Solutions',
     categoryId: '',
@@ -781,15 +782,136 @@ export default function AdminBlogPage() {
               </div>
 
               <div>
-                <label className="block text-slate-300 font-semibold mb-1">Article Content (Markdown supported)</label>
+                <label className="block text-slate-300 font-semibold mb-1">Article Content (Markdown / Intro Summary)</label>
                 <textarea
-                  rows={10}
+                  rows={5}
                   required
                   value={formData.content}
                   onChange={(e) => setFormData({ ...formData, content: e.target.value })}
-                  placeholder="## Heading 2\n\nYour comprehensive article body in markdown..."
+                  placeholder="Introductory summary or markdown content..."
                   className="w-full p-3 bg-[#121722] border border-white/10 rounded-xl text-white font-mono text-[11px] focus:outline-none focus:border-indigo-500 leading-relaxed"
                 />
+              </div>
+
+              {/* Structured H2 Sections Builder */}
+              <div className="p-4 rounded-xl bg-[#121722] border border-white/10 space-y-4">
+                <div className="flex items-center justify-between">
+                  <div>
+                    <span className="text-[11px] text-indigo-400 font-bold uppercase tracking-wider block">
+                      Structured H2 Sections (Fixed Blog Layout)
+                    </span>
+                    <span className="text-[10px] text-slate-400">
+                      Each block renders as an H2 heading, optional image, paragraphs, and bullet points.
+                    </span>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setFormData((prev) => ({
+                        ...prev,
+                        sections: [
+                          ...(prev.sections || []),
+                          { id: `sec-${Date.now()}`, heading: '', level: 'h2', image: '', content: [''], bulletPoints: [] },
+                        ],
+                      }))
+                    }
+                    className="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-[11px] font-semibold"
+                  >
+                    + Add H2 Section
+                  </button>
+                </div>
+
+                {(formData.sections || []).map((sec, idx) => (
+                  <div key={sec.id || idx} className="p-3.5 rounded-xl bg-[#0B0E14] border border-white/10 space-y-3">
+                    <div className="flex items-center justify-between">
+                      <span className="text-[10px] font-bold text-slate-400 uppercase">Section #{idx + 1} (H2)</span>
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setFormData((prev) => ({
+                            ...prev,
+                            sections: prev.sections.filter((_, i) => i !== idx),
+                          }))
+                        }
+                        className="text-[10px] text-rose-400 hover:text-rose-300 font-semibold"
+                      >
+                        Remove
+                      </button>
+                    </div>
+                    <input
+                      type="text"
+                      placeholder="H2 Heading (e.g. 7 steps to get recommended by AI)"
+                      value={sec.heading || ''}
+                      onChange={(e) => {
+                        const updated = [...formData.sections];
+                        updated[idx] = { ...updated[idx], heading: e.target.value };
+                        setFormData({ ...formData, sections: updated });
+                      }}
+                      className="w-full px-3 py-2 bg-[#121722] border border-white/10 rounded-lg text-white text-xs font-semibold"
+                    />
+                    <div className="flex items-center gap-2">
+                      <input
+                        type="text"
+                        placeholder="Section Image URL (or upload ->)"
+                        value={sec.image || ''}
+                        onChange={(e) => {
+                          const updated = [...formData.sections];
+                          updated[idx] = { ...updated[idx], image: e.target.value };
+                          setFormData({ ...formData, sections: updated });
+                        }}
+                        className="flex-1 px-3 py-1.5 bg-[#121722] border border-white/10 rounded-lg text-white text-[11px]"
+                      />
+                      <label className="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white text-[11px] font-semibold cursor-pointer">
+                        Upload
+                        <input
+                          type="file"
+                          accept="image/*"
+                          className="hidden"
+                          onChange={async (e) => {
+                            const file = e.target.files?.[0];
+                            if (!file) return;
+                            const fd = new FormData();
+                            fd.append('file', file);
+                            const token = localStorage.getItem('token');
+                            const res = await fetch('/api/v1/admin/media/upload', {
+                              method: 'POST',
+                              headers: token ? { Authorization: `Bearer ${token}` } : {},
+                              body: fd,
+                            });
+                            if (res.ok) {
+                              const data = await res.json();
+                              const updated = [...formData.sections];
+                              updated[idx] = { ...updated[idx], image: data.url };
+                              setFormData((prev) => ({ ...prev, sections: updated }));
+                            }
+                          }}
+                        />
+                      </label>
+                    </div>
+                    <textarea
+                      rows={3}
+                      placeholder="Section paragraphs (separate paragraphs with a blank line)"
+                      value={Array.isArray(sec.content) ? sec.content.join('\n\n') : sec.content || ''}
+                      onChange={(e) => {
+                        const updated = [...formData.sections];
+                        updated[idx] = { ...updated[idx], content: e.target.value.split(/\n\n+/).filter(Boolean) };
+                        setFormData({ ...formData, sections: updated });
+                      }}
+                      className="w-full p-2.5 bg-[#121722] border border-white/10 rounded-lg text-white text-[11px]"
+                    />
+                    <textarea
+                      rows={2}
+                      placeholder="Bullet points (one per line, optional)"
+                      value={Array.isArray(sec.bulletPoints) ? sec.bulletPoints.join('\n') : ''}
+                      onChange={(e) => {
+                        const updated = [...formData.sections];
+                        updated[idx] = { ...updated[idx], bulletPoints: e.target.value.split('\n').filter((l) => l.trim()) };
+                        setFormData({ ...formData, sections: updated });
+                      }}
+                      className="w-full p-2.5 bg-[#121722] border border-white/10 rounded-lg text-white text-[11px]"
+                    />
+                  </div>
+                ))}
               </div>
 
               {/* SEO Meta Fields */}

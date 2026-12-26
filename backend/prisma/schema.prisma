@@ -225,6 +225,7 @@ model BlogPost {
   title           String
   excerpt         String
   content         String
+  sections        Json?
   coverImage      String?
   authorName      String        @default("Emperor Team")
   categoryId      String?

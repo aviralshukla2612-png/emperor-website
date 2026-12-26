@@ -23,6 +23,10 @@ export class CreateBlogPostDto {
   @IsNotEmpty()
   content!: string;
 
+  @ApiPropertyOptional({ description: 'Structured H2 sections array' })
+  @IsOptional()
+  sections?: any;
+
   @ApiPropertyOptional({ example: '/images/coming_soon_blog.jpg' })
   @IsString()
   @IsOptional()

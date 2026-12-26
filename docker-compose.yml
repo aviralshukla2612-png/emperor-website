@@ -1,12 +1,53 @@
 services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: emperor-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: emperor_admin
+      POSTGRES_PASSWORD: emperor_secret_prod_2026
+      POSTGRES_DB: emperor_db
+    volumes:
+      - emperor_pgdata:/var/lib/postgresql/data
+
+  emperor-backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: emperor-backend
+    restart: unless-stopped
+    depends_on:
+      - postgres
+    ports:
+      - "4000:4000"
+    environment:
+      DATABASE_URL: "postgresql://emperor_admin:emperor_secret_prod_2026@postgres:5432/emperor_db?schema=public"
+      PORT: 4000
+      JWT_ACCESS_SECRET: "emperor_jwt_access_secret_production_key_2026_super_secure"
+      JWT_REFRESH_SECRET: "emperor_jwt_refresh_secret_production_key_2026_super_secure"
+      CORS_ORIGIN: "https://emperorsmartsolutions.com,http://emperorsmartsolutions.com,http://localhost:3000"
+      UPLOAD_DIR: "./uploads"
+      RESUME_DIR: "./private_uploads/resumes"
+    volumes:
+      - emperor_uploads:/app/uploads
+      - emperor_resumes:/app/private_uploads
+
   emperor-web:
     build:
       context: .
       dockerfile: Dockerfile
     container_name: emperor-website
     restart: unless-stopped
+    depends_on:
+      - emperor-backend
     ports:
       - "3002:3000"
     environment:
       - NODE_ENV=production
       - PORT=3000
+      - INTERNAL_API_URL=http://emperor-backend:4000/api/v1
+
+volumes:
+  emperor_pgdata:
+  emperor_uploads:
+  emperor_resumes:
