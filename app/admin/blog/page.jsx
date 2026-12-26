@@ -296,7 +296,7 @@ export default function AdminBlogPage() {
           </button>
           <button
             onClick={openCreateModal}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-xs transition-colors cursor-pointer shadow-md shadow-indigo-600/20"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#C8CDD4] hover:bg-white text-[#090A0D] font-semibold text-xs transition-colors cursor-pointer shadow-md shadow-indigo-600/20"
           >
             <Plus className="w-4 h-4" />
             <span>New Article</span>
@@ -313,7 +313,7 @@ export default function AdminBlogPage() {
               onClick={() => setSelectedStatus(s)}
               className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
                 selectedStatus === s
-                  ? 'bg-indigo-600 text-white'
+                  ? 'bg-[#C8CDD4] text-[#090A0D]'
                   : 'text-slate-400 hover:text-white hover:bg-white/5'
               }`}
             >
@@ -328,7 +328,7 @@ export default function AdminBlogPage() {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search articles by title or keyword..."
-            className="w-full pl-9 pr-4 py-1.5 bg-[#121722] border border-white/10 rounded-xl text-xs text-white placeholder-slate-500 focus:outline-none focus:border-indigo-500"
+            className="w-full pl-9 pr-4 py-1.5 bg-[#121722] border border-white/10 rounded-xl text-xs text-white placeholder-slate-500 focus:outline-none focus:border-[#C8CDD4]"
           />
           <Search className="w-4 h-4 text-slate-500 absolute left-3 top-2 pointer-events-none" />
         </form>
@@ -449,7 +449,7 @@ export default function AdminBlogPage() {
                     value={formData.title}
                     onChange={handleTitleChange}
                     placeholder="e.g. Building Enterprise RAG Pipelines in 2026"
-                    className="w-full px-3 py-2 bg-[#121722] border border-white/10 rounded-xl text-white focus:outline-none focus:border-indigo-500 font-medium"
+                    className="w-full px-3 py-2 bg-[#121722] border border-white/10 rounded-xl text-white focus:outline-none focus:border-[#C8CDD4] font-medium"
                   />
                 </div>
 
@@ -461,7 +461,7 @@ export default function AdminBlogPage() {
                     value={formData.slug}
                     onChange={(e) => setFormData({ ...formData, slug: e.target.value })}
                     placeholder="e.g. building-enterprise-rag-pipelines-2026"
-                    className="w-full px-3 py-2 bg-[#121722] border border-white/10 rounded-xl text-white focus:outline-none focus:border-indigo-500 font-mono text-[11px]"
+                    className="w-full px-3 py-2 bg-[#121722] border border-white/10 rounded-xl text-white focus:outline-none focus:border-[#C8CDD4] font-mono text-[11px]"
                   />
                 </div>
               </div>
@@ -472,7 +472,7 @@ export default function AdminBlogPage() {
                   <select
                     value={formData.categoryId}
                     onChange={(e) => setFormData({ ...formData, categoryId: e.target.value })}
-                    className="w-full px-3 py-2 bg-[#121722] border border-white/10 rounded-xl text-white focus:outline-none focus:border-indigo-500"
+                    className="w-full px-3 py-2 bg-[#121722] border border-white/10 rounded-xl text-white focus:outline-none focus:border-[#C8CDD4]"
                   >
                     <option value="">Select Category</option>
                     {categories.map((c) => (
@@ -487,7 +487,7 @@ export default function AdminBlogPage() {
                     type="text"
                     value={formData.authorName}
                     onChange={(e) => setFormData({ ...formData, authorName: e.target.value })}
-                    className="w-full px-3 py-2 bg-[#121722] border border-white/10 rounded-xl text-white focus:outline-none focus:border-indigo-500"
+                    className="w-full px-3 py-2 bg-[#121722] border border-white/10 rounded-xl text-white focus:outline-none focus:border-[#C8CDD4]"
                   />
                 </div>
 
@@ -498,7 +498,7 @@ export default function AdminBlogPage() {
                     value={formData.readTime}
                     onChange={(e) => setFormData({ ...formData, readTime: e.target.value })}
                     placeholder="e.g. 7 min read"
-                    className="w-full px-3 py-2 bg-[#121722] border border-white/10 rounded-xl text-white focus:outline-none focus:border-indigo-500"
+                    className="w-full px-3 py-2 bg-[#121722] border border-white/10 rounded-xl text-white focus:outline-none focus:border-[#C8CDD4]"
                   />
                 </div>
 
@@ -507,7 +507,7 @@ export default function AdminBlogPage() {
                   <select
                     value={formData.status}
                     onChange={(e) => setFormData({ ...formData, status: e.target.value })}
-                    className="w-full px-3 py-2 bg-[#121722] border border-white/10 rounded-xl text-white focus:outline-none focus:border-indigo-500 font-semibold"
+                    className="w-full px-3 py-2 bg-[#121722] border border-white/10 rounded-xl text-white focus:outline-none focus:border-[#C8CDD4] font-semibold"
                   >
                     <option value="DRAFT">DRAFT</option>
                     <option value="PUBLISHED">PUBLISHED</option>
@@ -521,7 +521,7 @@ export default function AdminBlogPage() {
               <div className="p-4 rounded-xl bg-[#121722] border border-white/10 space-y-3.5">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                   <div className="flex items-center gap-2">
-                    <ImageIcon className="w-4 h-4 text-indigo-400" />
+                    <ImageIcon className="w-4 h-4 text-[#C8CDD4]" />
                     <span className="text-slate-200 font-bold text-xs">Featured Image &amp; Visual Previews</span>
                   </div>
 
@@ -532,7 +532,7 @@ export default function AdminBlogPage() {
                       onClick={() => setImagePreviewTab('HERO')}
                       className={`flex items-center gap-1.5 px-3 py-1 rounded-md text-[11px] font-semibold transition-colors cursor-pointer ${
                         imagePreviewTab === 'HERO'
-                          ? 'bg-indigo-600 text-white shadow-sm'
+                          ? 'bg-[#C8CDD4] text-[#090A0D] shadow-sm'
                           : 'text-slate-400 hover:text-white'
                       }`}
                     >
@@ -544,7 +544,7 @@ export default function AdminBlogPage() {
                       onClick={() => setImagePreviewTab('CARD')}
                       className={`flex items-center gap-1.5 px-3 py-1 rounded-md text-[11px] font-semibold transition-colors cursor-pointer ${
                         imagePreviewTab === 'CARD'
-                          ? 'bg-indigo-600 text-white shadow-sm'
+                          ? 'bg-[#C8CDD4] text-[#090A0D] shadow-sm'
                           : 'text-slate-400 hover:text-white'
                       }`}
                     >
@@ -598,7 +598,7 @@ export default function AdminBlogPage() {
                             </div>
                             <span className="text-[10px] text-slate-300 font-medium">By {formData.authorName || 'Emperor'}</span>
                           </div>
-                          <span className="text-[9px] text-indigo-400 font-medium flex items-center gap-1">
+                          <span className="text-[9px] text-[#C8CDD4] font-medium flex items-center gap-1">
                             <Sparkles className="w-3 h-3" />
                             Hero Atmospheric BG Active
                           </span>
@@ -640,7 +640,7 @@ export default function AdminBlogPage() {
                             {formData.excerpt || 'A complete, jargon-free guide on what a web development company really does, realistic costs...'}
                           </p>
 
-                          <div className="pt-2 flex items-center justify-between text-[10px] text-indigo-400 font-semibold">
+                          <div className="pt-2 flex items-center justify-between text-[10px] text-[#C8CDD4] font-semibold">
                             <span>Read Full Article</span>
                             <ArrowRight className="w-3 h-3" />
                           </div>
@@ -661,7 +661,7 @@ export default function AdminBlogPage() {
                           value={formData.coverImage}
                           onChange={(e) => setFormData({ ...formData, coverImage: e.target.value })}
                           placeholder="e.g. /images/how-to-choose-best-website-development-company.jpeg"
-                          className="w-full px-3 py-2 bg-[#0B0E14] border border-white/10 rounded-xl text-white font-mono text-[11px] focus:outline-none focus:border-indigo-500"
+                          className="w-full px-3 py-2 bg-[#0B0E14] border border-white/10 rounded-xl text-white font-mono text-[11px] focus:outline-none focus:border-[#C8CDD4]"
                         />
                         {formData.coverImage && (
                           <button
@@ -677,7 +677,7 @@ export default function AdminBlogPage() {
                     </div>
 
                     <div className="flex items-center gap-2">
-                      <label className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-xs cursor-pointer transition-colors shadow-sm shadow-indigo-600/20">
+                      <label className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#C8CDD4] hover:bg-white text-[#090A0D] font-semibold text-xs cursor-pointer transition-colors shadow-sm shadow-indigo-600/20">
                         <Upload className="w-3.5 h-3.5" />
                         <span>{isUploading ? 'Uploading...' : 'Upload Local Image'}</span>
                         <input
@@ -779,7 +779,7 @@ export default function AdminBlogPage() {
                   value={formData.excerpt}
                   onChange={(e) => setFormData({ ...formData, excerpt: e.target.value })}
                   placeholder="Concise overview displayed on listing cards..."
-                  className="w-full px-3 py-2 bg-[#121722] border border-white/10 rounded-xl text-white focus:outline-none focus:border-indigo-500 leading-relaxed"
+                  className="w-full px-3 py-2 bg-[#121722] border border-white/10 rounded-xl text-white focus:outline-none focus:border-[#C8CDD4] leading-relaxed"
                 />
               </div>
 
@@ -791,7 +791,7 @@ export default function AdminBlogPage() {
                   value={formData.content}
                   onChange={(e) => setFormData({ ...formData, content: e.target.value })}
                   placeholder="Introductory summary or markdown content..."
-                  className="w-full p-3 bg-[#121722] border border-white/10 rounded-xl text-white font-mono text-[11px] focus:outline-none focus:border-indigo-500 leading-relaxed"
+                  className="w-full p-3 bg-[#121722] border border-white/10 rounded-xl text-white font-mono text-[11px] focus:outline-none focus:border-[#C8CDD4] leading-relaxed"
                 />
               </div>
 
@@ -799,7 +799,7 @@ export default function AdminBlogPage() {
               <div className="p-4 rounded-xl bg-[#121722] border border-white/10 space-y-4">
                 <div className="flex items-center justify-between">
                   <div>
-                    <span className="text-[11px] text-indigo-400 font-bold uppercase tracking-wider block">
+                    <span className="text-[11px] text-[#C8CDD4] font-bold uppercase tracking-wider block">
                       Structured H2 Sections (Fixed Blog Layout)
                     </span>
                     <span className="text-[10px] text-slate-400">
@@ -817,7 +817,7 @@ export default function AdminBlogPage() {
                         ],
                       }))
                     }
-                    className="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-[11px] font-semibold"
+                    className="px-3 py-1.5 rounded-lg bg-[#C8CDD4] hover:bg-white text-[#090A0D] text-[11px] font-semibold"
                   >
                     + Add H2 Section
                   </button>
@@ -918,7 +918,7 @@ export default function AdminBlogPage() {
 
               {/* SEO Meta Fields */}
               <div className="p-4 rounded-xl bg-[#121722] border border-white/5 space-y-3">
-                <span className="text-[10px] text-indigo-400 font-bold uppercase tracking-wider block">
+                <span className="text-[10px] text-[#C8CDD4] font-bold uppercase tracking-wider block">
                   Search Engine Optimization (SEO Metadata)
                 </span>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -966,7 +966,7 @@ export default function AdminBlogPage() {
                 <button
                   type="submit"
                   disabled={isSaving}
-                  className="px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold transition-colors disabled:opacity-50 cursor-pointer"
+                  className="px-5 py-2 rounded-xl bg-[#C8CDD4] hover:bg-white text-[#090A0D] font-semibold transition-colors disabled:opacity-50 cursor-pointer"
                 >
                   {isSaving ? 'Saving Article...' : 'Save Article'}
                 </button>
@@ -1004,7 +1004,7 @@ export default function AdminBlogPage() {
               </div>
               <button
                 type="submit"
-                className="w-full py-2 bg-indigo-600 hover:bg-indigo-500 text-white font-semibold rounded-xl transition-colors cursor-pointer"
+                className="w-full py-2 bg-[#C8CDD4] hover:bg-white text-[#090A0D] font-semibold rounded-xl transition-colors cursor-pointer"
               >
                 Add Category
               </button>
