@@ -345,17 +345,17 @@ export default function AIToolsSection() {
                             className="group flex items-center justify-between gap-3 py-1.5 px-2 -mx-2 rounded-xl transition-all duration-200 hover:bg-white/[0.06] cursor-pointer select-none"
                           >
                             {/* Left: Logo + Tool Name */}
-                            <div className="flex items-center gap-3 w-36 sm:w-40 shrink-0">
-                              <div className="w-6 h-6 flex items-center justify-center transition-transform duration-200 group-hover:scale-115">
+                            <div className="flex items-center gap-2.5 min-w-0 flex-1">
+                              <div className="w-5 h-5 shrink-0 flex items-center justify-center transition-transform duration-200 group-hover:scale-115">
                                 <Icon />
                               </div>
-                              <span className="text-[14.5px] font-medium text-slate-200 group-hover:text-white group-hover:font-semibold transition-colors">
+                              <span className="text-[13.5px] font-medium text-slate-200 group-hover:text-white group-hover:font-semibold transition-colors truncate">
                                 {tool.name}
                               </span>
                             </div>
 
                             {/* Middle: Horizontal Progress Bar & Divider */}
-                            <div className="flex-1 mx-2.5 relative flex items-center">
+                            <div className="w-12 sm:w-14 shrink-0 relative flex items-center">
                               <div className="w-full h-[3px] bg-white/[0.08] rounded-full overflow-hidden">
                                 <div 
                                   className="h-full bg-gradient-to-r from-[#FFFFFF] via-[#E2E8F0] to-[#94A3B8] transition-all duration-1000 ease-out rounded-full shadow-[0_0_8px_rgba(255,255,255,0.5)]"
