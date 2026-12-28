@@ -26,7 +26,7 @@ export default function NewLandingPage() {
 
   return (
     <>
-      <link rel="stylesheet" href="/landing-styles.css?v=3" />
+      <link rel="stylesheet" href="/landing-styles.css?v=4" />
       <div suppressHydrationWarning dangerouslySetInnerHTML={{ __html: LANDING_BODY_HTML }} />
     </>
   );
