@@ -31,3 +31,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 #blog .posts div{aspect-ratio:16/9!important;background:#0b0d12!important;}
 #blog .posts img{width:100%!important;height:100%!important;object-fit:cover!important;object-position:center!important;}
 #blog .posts a:hover img{transform:scale(1.04)!important;}
+
+#ind .mas a{overflow:hidden;}
+#ind .mas img{width:100%!important;height:auto!important;aspect-ratio:16/9!important;object-fit:cover!important;object-position:center!important;border-radius:16px!important;margin:0 0 18px 0!important;display:block!important;transition:transform .5s var(--ease)!important;}
+#ind .mas a:hover img{transform:scale(1.03)!important;}
