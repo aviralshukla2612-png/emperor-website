@@ -5,7 +5,7 @@ services:
     restart: unless-stopped
     environment:
       POSTGRES_USER: emperor_admin
-      POSTGRES_PASSWORD: emperor_secret_prod_2026
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-emperor_secret_prod_2026}
       POSTGRES_DB: emperor_db
     volumes:
       - emperor_pgdata:/var/lib/postgresql/data
@@ -19,12 +19,12 @@ services:
     depends_on:
       - postgres
     ports:
-      - "4000:4000"
+      - "127.0.0.1:4000:4000"
     environment:
-      DATABASE_URL: "postgresql://emperor_admin:emperor_secret_prod_2026@postgres:5432/emperor_db?schema=public"
+      DATABASE_URL: "postgresql://emperor_admin:${POSTGRES_PASSWORD:-emperor_secret_prod_2026}@postgres:5432/emperor_db?schema=public"
       PORT: 4000
-      JWT_ACCESS_SECRET: "emperor_jwt_access_secret_production_key_2026_super_secure"
-      JWT_REFRESH_SECRET: "emperor_jwt_refresh_secret_production_key_2026_super_secure"
+      JWT_ACCESS_SECRET: "${JWT_ACCESS_SECRET:-emperor_jwt_access_secret_production_key_2026_super_secure}"
+      JWT_REFRESH_SECRET: "${JWT_REFRESH_SECRET:-emperor_jwt_refresh_secret_production_key_2026_super_secure}"
       CORS_ORIGIN: "https://emperorsmartsolutions.com,http://emperorsmartsolutions.com,http://localhost:3000"
       UPLOAD_DIR: "./uploads"
       RESUME_DIR: "./private_uploads/resumes"
