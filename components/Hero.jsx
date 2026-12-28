@@ -193,7 +193,7 @@ export default function Hero() {
   return (
     <section 
       ref={heroSectionRef}
-      className="relative flex flex-col justify-center items-center pt-20 sm:pt-28 pb-16 sm:pb-22 overflow-hidden bg-[#090A0D] text-white"
+      className="relative min-h-screen flex flex-col justify-center items-center pt-20 sm:pt-28 pb-16 sm:pb-22 overflow-hidden bg-[#090A0D] text-white"
     >
       {/* ===================================================
           CINEMATIC 3D METALLIC VIDEO BACKGROUND (SEAMLESS DUAL-CROSSFADE)
