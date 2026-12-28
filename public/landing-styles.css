@@ -20,4 +20,4 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .pop{transform:scale(0);transition:transform .7s var(--spring);transition-delay:calc(var(--n,0)*55ms)}.in .pop{transform:var(--r,none)}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
-#offer .card img{width:140px!important;height:140px!important;object-fit:contain!important;}
+#offer .card img{width:170px!important;height:170px!important;object-fit:contain!important;transform:scale(1.45)!important;}
