@@ -6,6 +6,16 @@ import { LANDING_BODY_HTML } from './landingBody';
 export default function NewLandingPage() {
   useEffect(() => {
     if (document.getElementById('emperor-landing-runtime')) return;
+
+    const origAdd = document.addEventListener.bind(document);
+    document.addEventListener = function (type, fn, opts) {
+      if (type === 'DOMContentLoaded' && document.readyState !== 'loading') {
+        setTimeout(fn, 0);
+        return;
+      }
+      return origAdd(type, fn, opts);
+    };
+
     const script = document.createElement('script');
     script.id = 'emperor-landing-runtime';
     script.src = '/landing-runtime.js';
