@@ -356,4 +356,23 @@ $('#form').onsubmit=async e=>{e.preventDefault();const f=e.target,d=Object.fromE
       })
       .catch(() => {});
   }
+
+  // 3. Wire What We Do (.ess) expanding accordion cards
+  const essCards = document.querySelectorAll('.ess article');
+  if (essCards.length) {
+    const placeEss = () => essCards.forEach(c => {
+      const sp = c.querySelector('.cta span');
+      if (sp) c.style.setProperty('--x', (40 + sp.offsetWidth) + 'px');
+    });
+    placeEss();
+    document.fonts?.ready.then(placeEss);
+    window.addEventListener('resize', placeEss);
+    const openEss = card => {
+      essCards.forEach(c => c.classList.toggle('on', c === card));
+      placeEss();
+    };
+    essCards.forEach(c => {
+      ['mouseenter', 'focusin', 'click'].forEach(ev => c.addEventListener(ev, () => openEss(c)));
+    });
+  }
 })();
