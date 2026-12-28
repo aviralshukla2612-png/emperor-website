@@ -215,7 +215,7 @@ function draw(){
 
 /* ---------- things that play once they come into view, and replay after leaving downward ---------- */
 const count=(el,to,ms,suf)=>{clearInterval(el.t);if(still){el.textContent=to+suf;return}const a=performance.now();el.t=setInterval(()=>{const t=clamp((performance.now()-a)/ms);el.textContent=Math.round(to*out(t))+suf;t>=1&&clearInterval(el.t)},33)};
-const watch=[...$$('.rv').filter(e=>!big.contains(e)).map(e=>[e,.78]),[big,innerWidth>760?.36:.5],...$$('.row').map(e=>[e,.7,()=>{const n=$('.num',e);count($('b',n),+n.dataset.v,1700,'+')}]),...$('#acc>div').map(e=>[e,.86]),...$('.story-step').map(e=>[e,.86]),[$('.two'),.6,()=>{enter()}]];
+const watch=[...$$('.rv').filter(e=>!big.contains(e)).map(e=>[e,.78]),[big,innerWidth>760?.36:.5],...$$('.row').map(e=>[e,.7,()=>{const n=$('.num',e);count($('b',n),+n.dataset.v,1700,'+')}]),...$$('#acc>div').map(e=>[e,.86]),...$$('.story-step').map(e=>[e,.86]),[$('.two'),.6,()=>{enter()}]];
 function see(){for(const w of watch){const [e,at,fn]=w,t=e.getBoundingClientRect().top;if(!w.on&&t<vh*at){w.on=1;e.classList.add('in');fn&&fn()}else if(w.on&&t>vh*1.05){w.on=0;e.classList.remove('in')}}}
 
 /* ---------- left card: tags fall, bars grow, curve draws; three timed views ---------- */
@@ -267,7 +267,7 @@ function loop(now){
     if(world&&cur===0&&tick++<420){Matter.Engine.update(world.E,16.6);put()}
   }else if(cur>=0)t0=now-clamp((now-t0)/HOLD)*HOLD;
   requestAnimationFrame(loop)}
-if(still){draw();$('.rv,.row,#acc>div,#big,.story-step').forEach(e=>e.classList.add('in'));enter();addEventListener('scroll',draw,{passive:true});bars[0].style.transform='none'}
+if(still){draw();$$('.rv,.row,#acc>div,#big,.story-step').forEach(e=>e.classList.add('in'));enter();addEventListener('scroll',draw,{passive:true});bars[0].style.transform='none'}
 else requestAnimationFrame(loop);
 if(still)$$('#line .w>i').forEach(i=>i.style.transform='none');
 let sw=innerWidth;const relay=()=>{setLines();lastY=-1};document.fonts?.ready.then(relay);addEventListener('resize',()=>{if(innerWidth!==sw){sw=innerWidth;relay()}});
