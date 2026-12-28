@@ -5,7 +5,8 @@ import { LANDING_BODY_HTML } from './landingBody';
 
 export default function NewLandingPage() {
   useEffect(() => {
-    if (document.getElementById('emperor-landing-runtime')) return;
+    if (window.__emperorLandingLoaded || document.getElementById('emperor-landing-runtime')) return;
+    window.__emperorLandingLoaded = true;
 
     const origAdd = document.addEventListener.bind(document);
     document.addEventListener = function (type, fn, opts) {
@@ -21,11 +22,6 @@ export default function NewLandingPage() {
     script.src = '/landing-runtime.js';
     script.async = false;
     document.body.appendChild(script);
-
-    return () => {
-      const existing = document.getElementById('emperor-landing-runtime');
-      if (existing) existing.remove();
-    };
   }, []);
 
   return (
