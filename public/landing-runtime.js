@@ -180,7 +180,7 @@ $$('#acc button').forEach(b=>b.onclick=()=>{const d=b.closest('#acc>div'),o=!d.c
 
 /* ---------- smooth scroll ---------- */
 let lenis=null;
-if(!still&&window.Lenis){lenis=new Lenis({lerp:.09,wheelMultiplier:.95});window.lenis=lenis}
+if(!still&&window.Lenis){lenis=new Lenis({smoothWheel:false,lerp:1});window.lenis=lenis}
 addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]'),t=a&&a.hash.length>1&&$(a.hash);if(!t)return;e.preventDefault();const to=a.hash==='#top'?0:t;lenis?lenis.scrollTo(to,{duration:1.8}):to?t.scrollIntoView():scrollTo(0,0)});
 
 /* ---------- scroll-linked motion ---------- */
