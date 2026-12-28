@@ -281,7 +281,7 @@ export default function AdminBlogPage() {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-xl sm:text-2xl font-extrabold text-slate-900">Blog & Insights CMS</h1>
+          <h1 className="text-xl sm:text-2xl font-extrabold text-white">Blog & Insights CMS</h1>
           <p className="text-xs text-slate-600 mt-1">
             Author, schedule, and publish technical thought leadership articles directly to the public website.
           </p>
