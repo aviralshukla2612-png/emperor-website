@@ -19,14 +19,14 @@ export default function NewLandingPage() {
 
     const script = document.createElement('script');
     script.id = 'emperor-landing-runtime';
-    script.src = '/landing-runtime.js?v=2';
+    script.src = '/landing-runtime.js?v=6';
     script.async = false;
     document.body.appendChild(script);
   }, []);
 
   return (
     <>
-      <link rel="stylesheet" href="/landing-styles.css?v=5" />
+      <link rel="stylesheet" href="/landing-styles.css?v=6" />
       <div suppressHydrationWarning dangerouslySetInnerHTML={{ __html: LANDING_BODY_HTML }} />
     </>
   );
