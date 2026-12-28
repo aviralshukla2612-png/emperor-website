@@ -29,6 +29,24 @@ export class MediaService {
       throw new BadRequestException('Unsupported media format. Only JPEG, PNG, WEBP, SVG, and GIF are allowed.');
     }
 
+    // Magic-byte signature verification for binary image formats
+    if (file.mimetype !== 'image/svg+xml' && fs.existsSync(file.path)) {
+      const fd = fs.openSync(file.path, 'r');
+      const buf = Buffer.alloc(12);
+      fs.readSync(fd, buf, 0, 12, 0);
+      fs.closeSync(fd);
+
+      const isJpeg = buf[0] === 0xff && buf[1] === 0xd8 && buf[2] === 0xff;
+      const isPng = buf[0] === 0x89 && buf[1] === 0x50 && buf[2] === 0x4e && buf[3] === 0x47;
+      const isGif = buf.slice(0, 3).toString('ascii') === 'GIF';
+      const isWebp = buf.slice(0, 4).toString('ascii') === 'RIFF' && buf.slice(8, 12).toString('ascii') === 'WEBP';
+
+      if (!isJpeg && !isPng && !isGif && !isWebp) {
+        fs.unlinkSync(file.path);
+        throw new BadRequestException('File content does not match a valid image signature.');
+      }
+    }
+
     const publicUrl = `/uploads/${file.filename}`;
 
     const asset = await this.prisma.mediaAsset.create({
