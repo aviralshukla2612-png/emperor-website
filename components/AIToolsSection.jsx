@@ -345,7 +345,7 @@ export default function AIToolsSection() {
                             className="group flex items-center justify-between gap-3 py-1.5 px-2 -mx-2 rounded-xl transition-all duration-200 hover:bg-white/[0.06] cursor-pointer select-none"
                           >
                             {/* Left: Logo + Tool Name */}
-                            <div className="flex items-center gap-3 shrink-0">
+                            <div className="flex items-center gap-3 w-36 sm:w-40 shrink-0">
                               <div className="w-6 h-6 flex items-center justify-center transition-transform duration-200 group-hover:scale-115">
                                 <Icon />
                               </div>
